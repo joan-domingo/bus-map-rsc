@@ -20,9 +20,8 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * The stop sheet docks over the bottom of the screen, so the map stops exactly
- * where the sheet's header begins. That keeps the Moventis attribution, which
- * sits at the foot of the map, from being covered.
+ * The stop sheet docks over the bottom of the screen, so the map stops where
+ * the sheet's header begins.
  */
 const MAP_HEIGHT = `calc(100dvh - ${STOPS_SHEET_PEEK})`;
 
@@ -128,7 +127,7 @@ export default async function LinePage({ params }: LinePageProps) {
         <LineStructuredData lineName={canonicalLineName} path={basePath} />
         <nav
           aria-label="Navegació línies de bus"
-          className="absolute right-2 bottom-10 z-10 rounded-md bg-white/90 px-3 py-2 text-xs text-black shadow"
+          className="absolute right-2 bottom-8 z-10 rounded-md bg-white/90 px-3 py-2 text-xs text-black shadow"
         >
           <a className="underline" href="/">
             Veure totes les línies

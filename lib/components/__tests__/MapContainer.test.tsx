@@ -66,7 +66,7 @@ describe("MapContainer", () => {
     localStorage.clear();
   });
 
-  it("renders the header, Mapbox token guidance, location button and attribution", () => {
+  it("renders the header, Mapbox token guidance, location button and Moventis link", () => {
     render(<MapContainer allBusStops={busStops} />);
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
@@ -79,7 +79,10 @@ describe("MapContainer", () => {
     expect(
       screen.getByRole("button", { name: "Get location" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Moventis" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Moventis" })).toHaveAttribute(
+      "href",
+      "https://www.moventis.es/ca/temps-real",
+    );
   });
 
   it("fills the viewport by default", () => {
@@ -108,7 +111,7 @@ describe("MapContainer", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Bus N80 temps real · Moventis",
+        name: "QuanTriga.com | Bus N80 temps real",
       }),
     ).toBeInTheDocument();
   });

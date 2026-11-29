@@ -220,7 +220,7 @@ describe("LinePage", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Bus N80 temps real · Moventis",
+        name: "QuanTriga.com | Bus N80 temps real",
       }),
     ).toBeInTheDocument();
   });

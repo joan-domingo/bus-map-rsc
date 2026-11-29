@@ -94,7 +94,7 @@ describe("StopDeparturesSheet", () => {
     expect(arrivals).toHaveClass("min-h-0", "overflow-y-auto");
     expect(arrivals).not.toContainElement(showAllButton);
     expect(arrivals.parentElement).toHaveStyle({
-      paddingBottom: "calc(3rem + env(safe-area-inset-bottom, 0px))",
+      paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
     });
   });
 

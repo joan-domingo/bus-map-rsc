@@ -9,7 +9,6 @@ import {
   type BusStopLineFilter,
   filterBusStops,
 } from "../utils/filterBusStops";
-import { Attribution } from "./Attribution";
 import { Header } from "./Header";
 import { LocationButton } from "./LocationButton";
 import { BusMap } from "./Map";
@@ -104,7 +103,6 @@ export function MapContainer({
         isDragging={isDragging}
         isStopSelected={isStopSelected}
       />
-      <Attribution isStopSelected={isStopSelected} />
     </div>
   );
 }

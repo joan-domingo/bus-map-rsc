@@ -1,7 +1,6 @@
 import { describe, expect, it, mock } from "bun:test";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { getPriorityLineSlugs } from "../../utils/seo";
 import { Header } from "../Header";
 
 describe("Header", () => {
@@ -10,13 +9,11 @@ describe("Header", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Moventis temps real",
+        name: "QuanTriga.com",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Mapa interactiu amb parades i horaris actualitzats de Moventis.",
-      ),
+      screen.getByText(/Mapa interactiu amb parades i horaris actualitzats de/),
     ).toBeInTheDocument();
   });
 
@@ -31,38 +28,47 @@ describe("Header", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Bus N80 temps real · Moventis",
+        name: "QuanTriga.com | Bus N80 temps real",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Properes arribades i parades de la línia N80 al mapa."),
+      screen.getByText(/Properes arribades i parades de la línia N80 de/),
     ).toBeInTheDocument();
   });
 
-  it("links the logo home and lists the first three priority lines", () => {
+  it("links the brand home and Moventis in the subtitle to the Moventis page", () => {
     render(<Header showOnlyStarred={false} onToggleStarred={() => {}} />);
 
-    const nav = screen.getByRole("navigation", { name: "Línies destacades" });
-    const expectedSlugs = getPriorityLineSlugs().slice(0, 3);
-    const lineLinks = [...nav.querySelectorAll("a")].slice(0, 3);
+    expect(screen.getByRole("link", { name: "QuanTriga.com" })).toHaveAttribute(
+      "href",
+      "/",
+    );
 
-    expect(lineLinks.map((link) => link.getAttribute("href"))).toEqual(
-      expectedSlugs.map((slug) => `/linia/${slug}`),
+    const moventisLink = screen.getByRole("link", { name: "Moventis" });
+    expect(moventisLink).toHaveAttribute(
+      "href",
+      "https://www.moventis.es/ca/temps-real",
     );
-    expect(lineLinks.map((link) => link.textContent)).toEqual(
-      expectedSlugs.map((slug) => `${slug.toUpperCase()} temps real`),
-    );
-    expect(
-      screen.getByRole("link", { name: "Totes les línies" }),
-    ).toHaveAttribute("href", "/linies");
+    expect(moventisLink).toHaveAttribute("target", "_blank");
+    expect(moventisLink).toHaveAttribute("rel", "noreferrer");
   });
 
-  it("separates the priority links with a middle dot, except the first", () => {
-    render(<Header showOnlyStarred={false} onToggleStarred={() => {}} />);
+  it("links Moventis externally in the subtitle on line pages", () => {
+    render(
+      <Header
+        showOnlyStarred={false}
+        onToggleStarred={() => {}}
+        highlightedLineName="n80"
+      />,
+    );
 
-    const nav = screen.getByRole("navigation", { name: "Línies destacades" });
-    // Two separators between the three line links, plus one before "Totes"
-    expect(nav.textContent?.split(" · ")).toHaveLength(4);
+    const moventisLink = screen.getByRole("link", { name: "Moventis" });
+    expect(moventisLink).toHaveAttribute(
+      "href",
+      "https://www.moventis.es/ca/temps-real",
+    );
+    expect(moventisLink).toHaveAttribute("target", "_blank");
+    expect(moventisLink).toHaveAttribute("rel", "noreferrer");
   });
 
   it("offers an empty star and the 'show only starred' label when unfiltered", async () => {
