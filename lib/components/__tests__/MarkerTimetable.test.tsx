@@ -73,6 +73,23 @@ describe("MarkerTimetable", () => {
     expect(screen.getByText("Cap autobús previst properament.")).toBeVisible();
   });
 
+  it("shows a filtered empty state with a reset button when active filters match no departures", async () => {
+    const onClearFilter = mock();
+    renderTimetable({
+      selectedStopTimetable: [],
+      isFiltered: true,
+      onClearFilter,
+    });
+
+    expect(
+      screen.getByText("Cap autobús previst per a les línies seleccionades."),
+    ).toBeVisible();
+    await screen
+      .getByRole("button", { name: "Mostra totes les línies" })
+      .click();
+    expect(onClearFilter).toHaveBeenCalledTimes(1);
+  });
+
   it("renders line, direction, ETA, and live-versus-scheduled status", () => {
     renderTimetable();
 

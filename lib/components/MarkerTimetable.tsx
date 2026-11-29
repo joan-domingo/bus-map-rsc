@@ -13,6 +13,8 @@ interface Props {
   error: string | null;
   expanded: boolean;
   onRetry: () => void;
+  isFiltered?: boolean;
+  onClearFilter?: () => void;
 }
 
 const COLLAPSED_DEPARTURE_LIMIT = 4;
@@ -128,6 +130,8 @@ const MarkerTimetable = ({
   error,
   expanded,
   onRetry,
+  isFiltered = false,
+  onClearFilter,
 }: Props) => {
   if (isLoading) {
     return (
@@ -164,6 +168,21 @@ const MarkerTimetable = ({
   }
 
   if (selectedStopTimetable.length === 0) {
+    if (isFiltered && onClearFilter) {
+      return (
+        <div className="flex flex-col items-center gap-3 p-6 text-center text-gray-700">
+          <p>Cap autobús previst per a les línies seleccionades.</p>
+          <button
+            className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-[#087f91] hover:bg-gray-100"
+            onClick={onClearFilter}
+            type="button"
+          >
+            Mostra totes les línies
+          </button>
+        </div>
+      );
+    }
+
     return (
       <p className="p-6 text-center text-gray-700">
         Cap autobús previst properament.

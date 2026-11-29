@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useMapStore } from "../../store/useMapStore";
 import { useStarredStops } from "../../store/useStarredStops";
+import { useStopLineFilters } from "../../store/useStopLineFilters";
 import type {
   BusLineStopTimetable,
   BusStop,
@@ -55,6 +56,9 @@ describe("StopDeparturesSheet", () => {
     useStarredStops.setState({
       starredStopIdsArray: [],
       showOnlyStarred: false,
+    });
+    useStopLineFilters.setState({
+      selectedLinesByStop: {},
     });
     window.gtag = undefined;
   });
@@ -161,5 +165,103 @@ describe("StopDeparturesSheet", () => {
     expect(fetchMock.mock.calls[0]?.[0]?.toString()).toContain(
       `/GetTiemposParada/es/${stop.id}/${stop.lineId}/${stop.zoneId}`,
     );
+  });
+
+  it("does not show the line filter bar when only one line has departures", () => {
+    renderSheet();
+
+    expect(
+      screen.queryByRole("group", { name: "Filtra per línia" }),
+    ).toBeNull();
+  });
+
+  it("filters departures by one or multiple bus lines and resets with Totes", async () => {
+    const multiLineTimetable: CustomBusLineTimetable[] = [
+      {
+        lineId: 12,
+        lineName: "A4 - SANT CUGAT DEL VALLÈS - BARCELONA",
+        nextBuses: [{ minutesLeft: "5 min", name: "Barcelona", real: true }],
+      },
+      {
+        lineId: 15,
+        lineName: "B2 - SABADELL - RIPOLLET",
+        nextBuses: [{ minutesLeft: "8 min", name: "Ripollet", real: true }],
+      },
+      {
+        lineId: 53,
+        lineName: "C10 - SABADELL - CASTELLAR",
+        nextBuses: [{ minutesLeft: "12 min", name: "Castellar", real: true }],
+      },
+    ];
+    useMapStore.setState({ selectedStopTimetable: multiLineTimetable });
+    const gtag = mock();
+    window.gtag = gtag;
+
+    renderSheet();
+
+    const filterGroup = screen.getByRole("group", { name: "Filtra per línia" });
+    expect(filterGroup).toBeVisible();
+    expect(screen.getByRole("button", { name: "Totes" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    // Select B2 (line 15)
+    await userEvent.click(screen.getByRole("button", { name: "Línia B2" }));
+    expect(screen.getByRole("button", { name: "Línia B2" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("Ripollet")).toBeVisible();
+    expect(screen.queryByText("Barcelona")).toBeNull();
+    expect(screen.queryByText("Castellar")).toBeNull();
+
+    // Add C10 (line 53) to selection
+    await userEvent.click(screen.getByRole("button", { name: "Línia C10" }));
+    expect(screen.getByText("Ripollet")).toBeVisible();
+    expect(screen.getByText("Castellar")).toBeVisible();
+    expect(screen.queryByText("Barcelona")).toBeNull();
+    expect(useStopLineFilters.getState().selectedLinesByStop[stop.id]).toEqual([
+      "15",
+      "53",
+    ]);
+
+    // Reset with Totes
+    await userEvent.click(screen.getByRole("button", { name: "Totes" }));
+    expect(screen.getByText("Barcelona")).toBeVisible();
+    expect(screen.getByText("Ripollet")).toBeVisible();
+    expect(screen.getByText("Castellar")).toBeVisible();
+    expect(
+      useStopLineFilters.getState().selectedLinesByStop[stop.id],
+    ).toBeUndefined();
+    expect(gtag).toHaveBeenCalledWith("event", "bus_stop_line_filter", {
+      stop_id: stop.id,
+      stop_name: stop.name,
+      action: "clear",
+      selected_lines: "",
+    });
+  });
+
+  it("shows a clear-filter empty state when a saved line has no current departures", async () => {
+    useStopLineFilters.setState({
+      selectedLinesByStop: { [stop.id]: ["15"] },
+    });
+    renderSheet();
+
+    expect(
+      screen.getByText("Cap autobús previst per a les línies seleccionades."),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Veure tots els horaris" }),
+    ).toBeNull();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Mostra totes les línies" }),
+    );
+
+    expect(screen.getByText("10 min")).toBeVisible();
+    expect(
+      useStopLineFilters.getState().selectedLinesByStop[stop.id],
+    ).toBeUndefined();
   });
 });

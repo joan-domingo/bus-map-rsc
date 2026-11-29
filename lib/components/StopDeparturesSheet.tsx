@@ -4,9 +4,14 @@ import { useEffect, useId, useState } from "react";
 import { useShallow } from "zustand/shallow";
 import { useMapStore } from "../store/useMapStore";
 import { useStarredStops } from "../store/useStarredStops";
+import {
+  EMPTY_SELECTED_LINES,
+  useStopLineFilters,
+} from "../store/useStopLineFilters";
 import type { BusStop } from "../types";
 import { trackEvent } from "../utils/analytics";
 import MarkerTimetable from "./MarkerTimetable";
+import { StopLineFilterBar } from "./StopLineFilterBar";
 
 interface Props {
   stop: BusStop;
@@ -48,8 +53,35 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
   );
   const toggleStar = useStarredStops((state) => state.toggleStar);
   const starred = starredStopIdsArray.includes(stop.id);
+  const selectedLineIds = useStopLineFilters(
+    (state) => state.selectedLinesByStop[stop.id] ?? EMPTY_SELECTED_LINES,
+  );
+  const toggleLineForStop = useStopLineFilters(
+    (state) => state.toggleLineForStop,
+  );
+  const clearLinesForStop = useStopLineFilters(
+    (state) => state.clearLinesForStop,
+  );
+
+  const timetableLineIds =
+    !isLoading && !error && isLoaded && selectedStopTimetable
+      ? selectedStopTimetable.map((line) => line.lineId.toString())
+      : [];
+  const availableLineIds =
+    timetableLineIds.length > 0
+      ? Array.from(new Set([...timetableLineIds, ...selectedLineIds]))
+      : [];
+  const showLineFilter =
+    availableLineIds.length > 1 ||
+    (availableLineIds.length > 0 && selectedLineIds.length > 0);
+  const filteredTimetable =
+    selectedStopTimetable && selectedLineIds.length > 0
+      ? selectedStopTimetable.filter((line) =>
+          selectedLineIds.includes(line.lineId.toString()),
+        )
+      : selectedStopTimetable;
   const departureCount =
-    selectedStopTimetable?.reduce(
+    filteredTimetable?.reduce(
       (count, line) => count + line.nextBuses.length,
       0,
     ) ?? 0;
@@ -78,6 +110,34 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
 
   const handleRefresh = () => {
     void loadBusStopTimeTable(stop.id, stop.lineId, stop.zoneId);
+  };
+
+  const handleToggleLine = (lineId: string) => {
+    const wasSelected = selectedLineIds.includes(lineId);
+    const nextSelected = wasSelected
+      ? selectedLineIds.filter((id) => id !== lineId)
+      : [...selectedLineIds, lineId];
+    toggleLineForStop(stop.id, lineId);
+    trackEvent("bus_stop_line_filter", {
+      stop_id: stop.id,
+      stop_name: stop.name,
+      action: wasSelected ? "deselect" : "select",
+      line_id: lineId,
+      selected_lines: nextSelected.join(","),
+    });
+  };
+
+  const handleClearFilter = () => {
+    if (selectedLineIds.length === 0) {
+      return;
+    }
+    clearLinesForStop(stop.id);
+    trackEvent("bus_stop_line_filter", {
+      stop_id: stop.id,
+      stop_name: stop.name,
+      action: "clear",
+      selected_lines: "",
+    });
   };
 
   return (
@@ -136,6 +196,15 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
         </button>
       </div>
 
+      {showLineFilter && (
+        <StopLineFilterBar
+          availableLineIds={availableLineIds}
+          onClearFilter={handleClearFilter}
+          onToggleLine={handleToggleLine}
+          selectedLineIds={selectedLineIds}
+        />
+      )}
+
       <div
         className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden px-4"
         style={{
@@ -151,10 +220,12 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
           <MarkerTimetable
             error={error}
             expanded={expanded}
+            isFiltered={selectedLineIds.length > 0}
             isLoaded={isLoaded}
             isLoading={isLoading}
+            onClearFilter={handleClearFilter}
             onRetry={handleRefresh}
-            selectedStopTimetable={selectedStopTimetable}
+            selectedStopTimetable={filteredTimetable}
           />
         </section>
         {!isLoading && !error && departureCount > 0 && (
