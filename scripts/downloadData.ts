@@ -18,17 +18,83 @@ interface MoventisBusLine {
   DIAS_QUE_CIRCULA: string;
 }
 
+function getCurrentServiceDate(): string {
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Madrid",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const year = dateParts.find((part) => part.type === "year")?.value;
+  const month = dateParts.find((part) => part.type === "month")?.value;
+  const day = dateParts.find((part) => part.type === "day")?.value;
+
+  if (!year || !month || !day) {
+    throw new Error("Unable to determine the current service date.");
+  }
+
+  return `${year}${month}${day}`;
+}
+
+function parseServiceDate(serviceDate: string): number {
+  const match = /^(\d{4})(\d{2})(\d{2})$/.exec(serviceDate);
+  if (!match) {
+    throw new Error(`Invalid Moventis service date: ${serviceDate}`);
+  }
+
+  const [, yearPart, monthPart, dayPart] = match;
+  const year = Number(yearPart);
+  const month = Number(monthPart);
+  const day = Number(dayPart);
+  const timestamp = Date.UTC(year, month - 1, day);
+  const parsedDate = new Date(timestamp);
+
+  if (
+    parsedDate.getUTCFullYear() !== year ||
+    parsedDate.getUTCMonth() !== month - 1 ||
+    parsedDate.getUTCDate() !== day
+  ) {
+    throw new Error(`Invalid Moventis service date: ${serviceDate}`);
+  }
+
+  return timestamp;
+}
+
 try {
   console.log("Downloading all bus lines data...");
+  const currentServiceDateTimestamp = parseServiceDate(getCurrentServiceDate());
+
   // fetch data
   const response = await fetch(busLinesEndpoint);
-  const busLinesDataResponseList = await response.json();
+  const busLinesDataResponseList: MoventisBusLine[] = await response.json();
 
   // Map data
   const busLinesData: Record<string, MoventisBusLine> = {};
+  const selectedServiceDates = new Map<
+    string,
+    { timestamp: number; distance: number }
+  >();
+
   for (const line of busLinesDataResponseList) {
-    // Create a dictionary with the bus line ID as the key
-    busLinesData[line.ID_LINEA] = line;
+    const serviceDateTimestamp = parseServiceDate(line.DIAS_QUE_CIRCULA);
+    const distance = Math.abs(
+      serviceDateTimestamp - currentServiceDateTimestamp,
+    );
+    const selectedServiceDate = selectedServiceDates.get(line.ID_LINEA);
+
+    // Prefer a future service date when two dates are equally close.
+    if (
+      !selectedServiceDate ||
+      distance < selectedServiceDate.distance ||
+      (distance === selectedServiceDate.distance &&
+        serviceDateTimestamp > selectedServiceDate.timestamp)
+    ) {
+      busLinesData[line.ID_LINEA] = line;
+      selectedServiceDates.set(line.ID_LINEA, {
+        timestamp: serviceDateTimestamp,
+        distance,
+      });
+    }
   }
 
   // store data

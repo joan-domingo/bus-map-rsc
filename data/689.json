@@ -8,8 +8,8 @@
     "DESC_REDUCIDA": "Sant Cosme",
     "PRINCIPAL": "S",
     "SENTIDO": "I",
-    "INI_TRAYECTO": 420,
-    "FIN_TRAYECTO": 1355,
+    "INI_TRAYECTO": 450,
+    "FIN_TRAYECTO": 1315,
     "ID_TRAYECTO_CONCAT": null,
     "TrayectosDet": [
       {
@@ -697,8 +697,8 @@
     "DESC_REDUCIDA": "Est. Rodalies",
     "PRINCIPAL": "S",
     "SENTIDO": "V",
-    "INI_TRAYECTO": 395,
-    "FIN_TRAYECTO": 1320,
+    "INI_TRAYECTO": 485,
+    "FIN_TRAYECTO": 1290,
     "ID_TRAYECTO_CONCAT": null,
     "TrayectosDet": [
       {

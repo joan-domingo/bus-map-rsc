@@ -17,6 +17,41 @@ import { gunzipSync } from "node:zlib";
  */
 const SCRIPT = "../downloadData";
 
+function getCurrentServiceDate() {
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Madrid",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const year = dateParts.find((part) => part.type === "year")?.value;
+  const month = dateParts.find((part) => part.type === "month")?.value;
+  const day = dateParts.find((part) => part.type === "day")?.value;
+
+  if (!year || !month || !day) {
+    throw new Error("Unable to determine the current service date.");
+  }
+
+  return `${year}${month}${day}`;
+}
+
+function shiftServiceDate(serviceDate: string, days: number) {
+  const date = new Date(
+    Date.UTC(
+      Number(serviceDate.slice(0, 4)),
+      Number(serviceDate.slice(4, 6)) - 1,
+      Number(serviceDate.slice(6, 8)),
+    ),
+  );
+  date.setUTCDate(date.getUTCDate() + days);
+
+  return [
+    date.getUTCFullYear(),
+    String(date.getUTCMonth() + 1).padStart(2, "0"),
+    String(date.getUTCDate()).padStart(2, "0"),
+  ].join("");
+}
+
 const busLine = {
   nid: "1",
   ID_LINEA: "68",
@@ -29,7 +64,7 @@ const busLine = {
   COLOR: "#1E003C",
   ADAPTADA: "S",
   MARCA: "Moventis",
-  DIAS_QUE_CIRCULA: "LMXJV",
+  DIAS_QUE_CIRCULA: getCurrentServiceDate(),
 };
 
 const secondBusLine = { ...busLine, ID_LINEA: "59", COD_LINEA: "C-30" };
@@ -198,6 +233,39 @@ describe("downloadData", () => {
     expect(files.size).toBe(0);
   });
 
+  it("uses today's service date or the closest available date for each line", async () => {
+    const currentDate = getCurrentServiceDate();
+    const previousDate = shiftServiceDate(currentDate, -1);
+    const nextDate = shiftServiceDate(currentDate, 1);
+    const distantDate = shiftServiceDate(currentDate, 30);
+
+    install((url) => {
+      if (url.endsWith("/lines")) {
+        return [
+          { ...busLine, DIAS_QUE_CIRCULA: currentDate },
+          { ...busLine, DIAS_QUE_CIRCULA: distantDate },
+          { ...secondBusLine, DIAS_QUE_CIRCULA: previousDate },
+          { ...secondBusLine, DIAS_QUE_CIRCULA: nextDate },
+          { ...secondBusLine, DIAS_QUE_CIRCULA: distantDate },
+        ];
+      }
+      return [{ TrayectosDet: [] }];
+    });
+
+    await runScript();
+
+    const downloadedLines = readJson("data/bus-lines.json");
+    expect(downloadedLines["68"].DIAS_QUE_CIRCULA).toBe(currentDate);
+    expect(downloadedLines["59"].DIAS_QUE_CIRCULA).toBe(nextDate);
+    expect(fetchCalls).toContain(
+      `https://www.moventis.es/api/json/GetTrayectos/68/${currentDate}`,
+    );
+    expect(fetchCalls).toContain(
+      `https://www.moventis.es/api/json/GetTrayectos/59/${nextDate}`,
+    );
+    expect(errors).toEqual([]);
+  });
+
   describe("a full run over two lines", () => {
     beforeEach(async () => {
       install(
@@ -238,8 +306,8 @@ describe("downloadData", () => {
     it("downloads the line list and one journey file per line", () => {
       expect(fetchCalls).toEqual([
         "https://www.moventis.es/es/moventis/ca/lines",
-        "https://www.moventis.es/api/json/GetTrayectos/59/LMXJV",
-        "https://www.moventis.es/api/json/GetTrayectos/68/LMXJV",
+        `https://www.moventis.es/api/json/GetTrayectos/59/${secondBusLine.DIAS_QUE_CIRCULA}`,
+        `https://www.moventis.es/api/json/GetTrayectos/68/${busLine.DIAS_QUE_CIRCULA}`,
       ]);
     });
 

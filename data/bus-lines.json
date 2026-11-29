@@ -5,7 +5,7 @@
     "COD_LINEA": "C1",
     "DESC_LINEA": "SABADELL - CASTELLAR",
     "ID_ZONA": "8",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "5",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70046",
@@ -15,7 +15,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "2": {
     "nid": "86779",
@@ -33,7 +33,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "3": {
     "nid": "86781",
@@ -41,7 +41,7 @@
     "COD_LINEA": "C3",
     "DESC_LINEA": "SABADELL - CASTELLAR - SANT LLORENÇ",
     "ID_ZONA": "8",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "5",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70000",
@@ -51,7 +51,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "4": {
     "nid": "86783",
@@ -69,7 +69,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270120"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "5": {
     "nid": "86785",
@@ -77,7 +77,7 @@
     "COD_LINEA": "C4",
     "DESC_LINEA": "CASTELLAR - EL BALCO - ST. FELIU DEL RACÓ",
     "ID_ZONA": "8",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "5",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70023",
@@ -87,15 +87,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "8": {
     "nid": "86743",
     "ID_LINEA": "8",
     "COD_LINEA": "N65",
     "DESC_LINEA": "BARCELONA-SABADELL-CASTELLAR (NOC.)",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "7",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F7000C",
@@ -105,7 +105,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "10": {
     "nid": "86787",
@@ -123,15 +123,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "12": {
     "nid": "123555",
     "ID_LINEA": "12",
     "COD_LINEA": "A4",
     "DESC_LINEA": "SANT  CUGAT DEL VALLÈS - BARCELONA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70008",
@@ -141,7 +141,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "14": {
     "nid": "123558",
@@ -159,7 +159,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "15": {
     "nid": "123561",
@@ -177,15 +177,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "16": {
     "nid": "86747",
     "ID_LINEA": "16",
     "COD_LINEA": "A2",
     "DESC_LINEA": "BADIA - BARCELONA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F7000C",
@@ -195,7 +195,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "18": {
     "nid": "86793",
@@ -213,15 +213,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "19": {
     "nid": "86749",
     "ID_LINEA": "19",
     "COD_LINEA": "A1",
     "DESC_LINEA": "SABADELL - BARCELONA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70010",
@@ -231,15 +231,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "20": {
     "nid": "86751",
     "ID_LINEA": "20",
     "COD_LINEA": "A6",
     "DESC_LINEA": "BARCELONA (LESSEPS) - SANT CUGAT",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F7000C",
@@ -249,15 +249,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "21": {
     "nid": "86753",
     "ID_LINEA": "21",
     "COD_LINEA": "A7",
     "DESC_LINEA": "CERDANYOLA - BARCELONA PER HORTA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#F70010",
@@ -267,7 +267,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "22": {
     "nid": "86795",
@@ -285,7 +285,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270120"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "24": {
     "nid": "86797",
@@ -303,7 +303,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "26": {
     "nid": "86801",
@@ -321,7 +321,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "28": {
     "nid": "86805",
@@ -339,7 +339,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "29": {
     "nid": "86807",
@@ -357,7 +357,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "30": {
     "nid": "86809",
@@ -375,7 +375,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "32": {
     "nid": "86811",
@@ -393,15 +393,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "36": {
     "nid": "86755",
     "ID_LINEA": "36",
     "COD_LINEA": "N61",
     "DESC_LINEA": "BARCELONA - RUBI - TERRASSA - SABADELL - BARCELONA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#6DD700",
@@ -411,15 +411,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "37": {
     "nid": "86757",
     "ID_LINEA": "37",
     "COD_LINEA": "N62",
     "DESC_LINEA": "BARCELONA-UAB-SANT CUGAT (NOC.)",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#8C6A00",
@@ -429,7 +429,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "38": {
     "nid": "86817",
@@ -447,15 +447,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "39": {
     "nid": "86759",
     "ID_LINEA": "39",
     "COD_LINEA": "N64",
     "DESC_LINEA": "BARCELONA - SABADELL - TERRASSA - RUBI - BARCELONA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "5",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#28A300",
@@ -465,7 +465,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "44": {
     "nid": "86819",
@@ -483,7 +483,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "45": {
     "nid": "86821",
@@ -501,7 +501,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "47": {
     "nid": "86661",
@@ -509,7 +509,7 @@
     "COD_LINEA": "e11.1",
     "DESC_LINEA": "MATARO (CENTRE) - BARCELONA (PER AUTOPISTA)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "17",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0BBC90",
@@ -519,7 +519,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20270101"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "48": {
     "nid": "86663",
@@ -527,7 +527,7 @@
     "COD_LINEA": "e11.2",
     "DESC_LINEA": "MATARO (NORD) - BARCELONA (PER AUTOPISTA)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "17",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0BBC90",
@@ -537,7 +537,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "49": {
     "nid": "86665",
@@ -545,7 +545,7 @@
     "COD_LINEA": "805",
     "DESC_LINEA": "803 / 804 VILASSAR D. - PREMIÀ M. - BCN",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "13",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#EE1B00",
@@ -555,25 +555,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20270101"
-  },
-  "51": {
-    "nid": "86667",
-    "ID_LINEA": "51",
-    "COD_LINEA": "865",
-    "DESC_LINEA": "MATARÓ - BELLATERRA (UAB)",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "16",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#FF860A",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "3",
-    "ID_CONCESION": "10",
-    "ID_GRUPO": "1",
-    "ADAPTADA": "S",
-    "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261127"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "53": {
     "nid": "86669",
@@ -581,7 +563,7 @@
     "COD_LINEA": "C-10",
     "DESC_LINEA": "MATARO - BARCELONA (PER N-II)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "16",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#9AFF1F",
@@ -591,7 +573,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20270101"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "55": {
     "nid": "86673",
@@ -599,7 +581,7 @@
     "COD_LINEA": "C-12",
     "DESC_LINEA": "CABRILS - VILASSAR DE MAR",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "3",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#05000F",
@@ -617,7 +599,7 @@
     "COD_LINEA": "C-15",
     "DESC_LINEA": "TEIÀ - EL MASNOU",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "9",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#05522D",
@@ -635,7 +617,7 @@
     "COD_LINEA": "C-20",
     "DESC_LINEA": "MATARÓ - LLAVANERES -ST. VICENÇ DE MONTALT",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "16",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#6040FF",
@@ -653,7 +635,7 @@
     "COD_LINEA": "C-22",
     "DESC_LINEA": "LLAVANERES CENTRE - LLAVANERES ESTACIÓ",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "6",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#090052",
@@ -671,7 +653,7 @@
     "COD_LINEA": "C-30",
     "DESC_LINEA": "MATARÓ - VILASSAR DE DALT",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "16",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#75000F",
@@ -683,31 +665,13 @@
     "MARCA": "120764",
     "DIAS_QUE_CIRCULA": "20261128"
   },
-  "60": {
-    "nid": "86683",
-    "ID_LINEA": "60",
-    "COD_LINEA": "C-16",
-    "DESC_LINEA": "SERVEI URBÀ CABRERA DE MAR",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "7",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#0EF0AC",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "3",
-    "ID_CONCESION": "10",
-    "ID_GRUPO": "1",
-    "ADAPTADA": "S",
-    "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261127"
-  },
   "64": {
     "nid": "86685",
     "ID_LINEA": "64",
     "COD_LINEA": "C-14",
     "DESC_LINEA": "PREMIÀ DE DALT - PREMIÀ DE MAR",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "13",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0C6000",
@@ -725,7 +689,7 @@
     "COD_LINEA": "C-21",
     "DESC_LINEA": "S.VICENÇ DE MONTALT - CALDES D´ESTRAC",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "10",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#1B00BC",
@@ -743,7 +707,7 @@
     "COD_LINEA": "N-80",
     "DESC_LINEA": "BARCELONA - MATARÓ (NOCTURNA)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "16",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#1E003C",
@@ -753,7 +717,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20270101"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "70": {
     "nid": "86691",
@@ -761,7 +725,7 @@
     "COD_LINEA": "N-81",
     "DESC_LINEA": "BARCELONA - VILASSAR DE DALT (NOCTURNA)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "14",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#490075",
@@ -771,15 +735,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20270101"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "73": {
     "nid": "86699",
     "ID_LINEA": "73",
     "COD_LINEA": "1",
     "DESC_LINEA": "AEROPORT BCN - BARCELONA - COSTA BRAVA CENTRE",
-    "ID_ZONA": "7",
-    "ID_SUBZONA": "8",
+    "ID_ZONA": "6",
+    "ID_SUBZONA": "4",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#1848FF",
@@ -789,15 +753,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "74": {
     "nid": "86701",
     "ID_LINEA": "74",
     "COD_LINEA": "2",
     "DESC_LINEA": "AEROPORT BCN - BARCELONA - LLORET DE MAR - TOSSA",
-    "ID_ZONA": "7",
-    "ID_SUBZONA": "8",
+    "ID_ZONA": "6",
+    "ID_SUBZONA": "4",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#FF0101",
@@ -807,15 +771,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "75": {
     "nid": "86703",
     "ID_LINEA": "75",
     "COD_LINEA": "3",
     "DESC_LINEA": "AEROPORT BCN - BARCELONA - COSTA BRAVA NORD",
-    "ID_ZONA": "7",
-    "ID_SUBZONA": "8",
+    "ID_ZONA": "6",
+    "ID_SUBZONA": "4",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0AA537",
@@ -825,7 +789,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "76": {
     "nid": "86705",
@@ -843,7 +807,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "77": {
     "nid": "86707",
@@ -861,7 +825,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "80": {
     "nid": "86725",
@@ -879,7 +843,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "82": {
     "nid": "86711",
@@ -897,7 +861,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "83": {
     "nid": "86713",
@@ -915,7 +879,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "84": {
     "nid": "86715",
@@ -933,7 +897,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "86": {
     "nid": "86727",
@@ -951,7 +915,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "87": {
     "nid": "86729",
@@ -969,7 +933,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "93": {
     "nid": "123732",
@@ -987,7 +951,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "94": {
     "nid": "120816",
@@ -1005,7 +969,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "98": {
     "nid": "86982",
@@ -1023,7 +987,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20261228"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "103": {
     "nid": "86823",
@@ -1041,7 +1005,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "112": {
     "nid": "86845",
@@ -1059,7 +1023,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "129": {
     "nid": "86607",
@@ -1077,7 +1041,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "130": {
     "nid": "86609",
@@ -1095,7 +1059,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "131": {
     "nid": "86611",
@@ -1113,7 +1077,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "132": {
     "nid": "86884",
@@ -1131,7 +1095,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "133": {
     "nid": "86615",
@@ -1149,7 +1113,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "134": {
     "nid": "86617",
@@ -1167,7 +1131,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "135": {
     "nid": "86619",
@@ -1185,7 +1149,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "136": {
     "nid": "86621",
@@ -1203,7 +1167,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "137": {
     "nid": "86623",
@@ -1221,7 +1185,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "138": {
     "nid": "86625",
@@ -1239,7 +1203,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "146": {
     "nid": "86731",
@@ -1257,7 +1221,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "156": {
     "nid": "86849",
@@ -1275,7 +1239,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "157": {
     "nid": "88491",
@@ -1293,7 +1257,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "158": {
     "nid": "86853",
@@ -1311,7 +1275,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "161": {
     "nid": "86693",
@@ -1319,7 +1283,7 @@
     "COD_LINEA": "C-13",
     "DESC_LINEA": "SERVEI URBÀ DE VILASSAR MAR",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#09950F",
@@ -1347,7 +1311,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "168": {
     "nid": "125526",
@@ -1365,7 +1329,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "175": {
     "nid": "86827",
@@ -1383,7 +1347,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "177": {
     "nid": "87871",
@@ -1391,7 +1355,7 @@
     "COD_LINEA": "121",
     "DESC_LINEA": "LLEIDA-EL COGUL",
     "ID_ZONA": "2",
-    "ID_SUBZONA": "3",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#FC8B00",
@@ -1401,7 +1365,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "178": {
     "nid": "86627",
@@ -1409,7 +1373,7 @@
     "COD_LINEA": "120",
     "DESC_LINEA": "LLEIDA-L`ALBAGÉS",
     "ID_ZONA": "2",
-    "ID_SUBZONA": "3",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#EF0C00",
@@ -1419,7 +1383,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "180": {
     "nid": "86629",
@@ -1427,7 +1391,7 @@
     "COD_LINEA": "122",
     "DESC_LINEA": "LLEIDA-TORRES DE SEGRE",
     "ID_ZONA": "2",
-    "ID_SUBZONA": "3",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#1844FF",
@@ -1437,7 +1401,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "181": {
     "nid": "86631",
@@ -1445,7 +1409,7 @@
     "COD_LINEA": "401",
     "DESC_LINEA": "ALCARRAS-TORRES DE SEGRE",
     "ID_ZONA": "2",
-    "ID_SUBZONA": "3",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#4AD800",
@@ -1455,7 +1419,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "183": {
     "nid": "86829",
@@ -1473,7 +1437,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "184": {
     "nid": "86831",
@@ -1491,7 +1455,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "187": {
     "nid": "86733",
@@ -1509,7 +1473,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "188": {
     "nid": "86735",
@@ -1527,7 +1491,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "189": {
     "nid": "86737",
@@ -1545,7 +1509,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "190": {
     "nid": "86739",
@@ -1563,7 +1527,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "243": {
     "nid": "86855",
@@ -1581,7 +1545,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "249": {
     "nid": "86833",
@@ -1599,7 +1563,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "259": {
     "nid": "86837",
@@ -1617,7 +1581,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "266": {
     "nid": "86695",
@@ -1625,7 +1589,7 @@
     "COD_LINEA": "808",
     "DESC_LINEA": "TEIÀ-EL MASNOU-ALELLA-BARCELONA",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "14",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#DB000E",
@@ -1635,7 +1599,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "268": {
     "nid": "86721",
@@ -1653,7 +1617,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "269": {
     "nid": "86723",
@@ -1671,7 +1635,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "271": {
     "nid": "121187",
@@ -1689,7 +1653,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270105"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "296": {
     "nid": "86839",
@@ -1707,15 +1671,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "297": {
     "nid": "86771",
     "ID_LINEA": "297",
     "COD_LINEA": "e1",
     "DESC_LINEA": "BARCELONA - SABADELL - CASTELLAR DEL VALLÈS",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "7",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0A8BA0",
@@ -1725,15 +1689,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "298": {
     "nid": "86773",
     "ID_LINEA": "298",
     "COD_LINEA": "e2.1",
     "DESC_LINEA": "BARCELONA - TERRASSA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "6",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0A8AB0",
@@ -1743,15 +1707,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "299": {
     "nid": "86775",
     "ID_LINEA": "299",
     "COD_LINEA": "e3",
     "DESC_LINEA": "BARCELONA - CERDANYOLA - UAB",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "6",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0A8BAA",
@@ -1761,7 +1725,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20270120"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "332": {
     "nid": "86639",
@@ -1779,7 +1743,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "334": {
     "nid": "86978",
@@ -1797,7 +1761,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "335": {
     "nid": "87830",
@@ -1805,7 +1769,7 @@
     "COD_LINEA": "806",
     "DESC_LINEA": "CABRILS-VILASSAR DE DALT-BARCELONA",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "12",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#FF0111",
@@ -1815,7 +1779,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "339": {
     "nid": "88222",
@@ -1833,7 +1797,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "340": {
     "nid": "119848",
@@ -1841,7 +1805,7 @@
     "COD_LINEA": "C-19",
     "DESC_LINEA": "SERVEI URBÀ DEL MASNOU",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "9",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#540074",
@@ -1859,7 +1823,7 @@
     "COD_LINEA": "44",
     "DESC_LINEA": "E3 GIRONA - PALAMOS - PALAFRUGELL",
     "ID_ZONA": "6",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "4",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#172AFF",
@@ -1869,7 +1833,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "343": {
     "nid": "118594",
@@ -1887,7 +1851,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "344": {
     "nid": "118596",
@@ -1905,15 +1869,15 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "360": {
     "nid": "118943",
     "ID_LINEA": "360",
     "COD_LINEA": "e2.2",
     "DESC_LINEA": "TERRASSA-ZONA UNIVERSITÀRIA",
-    "ID_ZONA": "8",
-    "ID_SUBZONA": "6",
+    "ID_ZONA": "7",
+    "ID_SUBZONA": "8",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0A8AB0",
@@ -1923,7 +1887,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "361": {
     "nid": "118945",
@@ -1941,7 +1905,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "362": {
     "nid": "118947",
@@ -1959,7 +1923,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261218"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "365": {
     "nid": "119219",
@@ -1977,7 +1941,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "375": {
     "nid": "119764",
@@ -1995,7 +1959,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "383": {
     "nid": "120326",
@@ -2003,7 +1967,7 @@
     "COD_LINEA": "31",
     "DESC_LINEA": "E6 ROSES - FIGUERES",
     "ID_ZONA": "6",
-    "ID_SUBZONA": "7",
+    "ID_SUBZONA": "4",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#0E10EF",
@@ -2013,7 +1977,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "384": {
     "nid": "120268",
@@ -2031,7 +1995,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "385": {
     "nid": "121387",
@@ -2039,7 +2003,7 @@
     "COD_LINEA": "C-18",
     "DESC_LINEA": "SERVEI URBÀ DE PREMIA DE MAR",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "13",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#E70008",
@@ -2067,7 +2031,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "389": {
     "nid": "120754",
@@ -2085,7 +2049,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "392": {
     "nid": "120808",
@@ -2103,7 +2067,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "88994",
-    "DIAS_QUE_CIRCULA": "20270105"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "393": {
     "nid": "121026",
@@ -2121,7 +2085,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "430": {
     "nid": "122946",
@@ -2139,7 +2103,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "431": {
     "nid": "122373",
@@ -2147,7 +2111,7 @@
     "COD_LINEA": "L6",
     "DESC_LINEA": "LLORET-BLANES RENFE",
     "ID_ZONA": "6",
-    "ID_SUBZONA": "4",
+    "ID_SUBZONA": "2",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#FFAC08",
@@ -2157,7 +2121,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "433": {
     "nid": "122671",
@@ -2175,43 +2139,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
-  },
-  "434": {
-    "nid": "122487",
-    "ID_LINEA": "434",
-    "COD_LINEA": "L4M",
-    "DESC_LINEA": "URBA MALGRAT DE MAR",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "20",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#2FA2FF",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "11",
-    "ID_CONCESION": "30",
-    "ID_GRUPO": "3",
-    "ADAPTADA": "S",
-    "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261127"
-  },
-  "435": {
-    "nid": "122421",
-    "ID_LINEA": "435",
-    "COD_LINEA": "L5PALAFOLL",
-    "DESC_LINEA": "URBÀ PALAFOLLS",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "30",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#D6E300",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "11",
-    "ID_CONCESION": "30",
-    "ID_GRUPO": "3",
-    "ADAPTADA": "S",
-    "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261127"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "438": {
     "nid": "122358",
@@ -2247,7 +2175,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "441": {
     "nid": "121970",
@@ -2265,7 +2193,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "442": {
     "nid": "121973",
@@ -2283,7 +2211,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "443": {
     "nid": "121982",
@@ -2301,7 +2229,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "444": {
     "nid": "121979",
@@ -2319,7 +2247,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "445": {
     "nid": "121976",
@@ -2337,7 +2265,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "603": {
     "nid": "123665",
@@ -2345,7 +2273,7 @@
     "COD_LINEA": "849",
     "DESC_LINEA": "TEIÀ-EL MASNOU-ALELLA-BADALONA (CAN RUTI)",
     "ID_ZONA": "4",
-    "ID_SUBZONA": "14",
+    "ID_SUBZONA": "1",
     "TREAL": "S",
     "FORMA": "redondo",
     "COLOR": "#E80013",
@@ -2355,7 +2283,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "605": {
     "nid": "123713",
@@ -2373,43 +2301,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120766",
-    "DIAS_QUE_CIRCULA": "20270108"
-  },
-  "623": {
-    "nid": "124149",
-    "ID_LINEA": "623",
-    "COD_LINEA": "807",
-    "DESC_LINEA": "ARGENTONA-CABRERA DE MAR-BARCELONA",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "11",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#FF0216",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "3",
-    "ID_CONCESION": "10",
-    "ID_GRUPO": "1",
-    "ADAPTADA": "N",
-    "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261127"
-  },
-  "627": {
-    "nid": "124230",
-    "ID_LINEA": "627",
-    "COD_LINEA": "862",
-    "DESC_LINEA": "PREMIÀ DE DALT-INTERCANVIADOR 804",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "13",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#0C6000",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "3",
-    "ID_CONCESION": "10",
-    "ID_GRUPO": "1",
-    "ADAPTADA": "N",
-    "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261127"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "628": {
     "nid": "124405",
@@ -2427,7 +2319,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270110"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "662": {
     "nid": "125307",
@@ -2445,7 +2337,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "663": {
     "nid": "125313",
@@ -2463,7 +2355,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "664": {
     "nid": "125310",
@@ -2481,7 +2373,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "670": {
     "nid": "125301",
@@ -2499,7 +2391,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "671": {
     "nid": "125304",
@@ -2517,7 +2409,7 @@
     "ID_GRUPO": "3",
     "ADAPTADA": "S",
     "MARCA": "122376",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "678": {
     "nid": "125787",
@@ -2535,7 +2427,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "679": {
     "nid": "125790",
@@ -2553,7 +2445,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "680": {
     "nid": "125793",
@@ -2571,7 +2463,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "681": {
     "nid": "125796",
@@ -2589,7 +2481,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "682": {
     "nid": "125799",
@@ -2607,7 +2499,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "683": {
     "nid": "125820",
@@ -2625,7 +2517,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "684": {
     "nid": "125805",
@@ -2643,7 +2535,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "685": {
     "nid": "125808",
@@ -2661,7 +2553,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "686": {
     "nid": "125811",
@@ -2679,7 +2571,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "688": {
     "nid": "125817",
@@ -2697,7 +2589,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "N",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "689": {
     "nid": "125802",
@@ -2715,7 +2607,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "711": {
     "nid": "169456",
@@ -2733,7 +2625,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "713": {
     "nid": "169725",
@@ -2751,25 +2643,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270108"
-  },
-  "715": {
-    "nid": "169852",
-    "ID_LINEA": "715",
-    "COD_LINEA": "C-17",
-    "DESC_LINEA": "TEIÀ - EL MASNOU - TEIÀ",
-    "ID_ZONA": "4",
-    "ID_SUBZONA": "9",
-    "TREAL": "S",
-    "FORMA": "redondo",
-    "COLOR": "#0A60AA",
-    "TEXT_COLOR": null,
-    "ID_EXPLOTADORA": "3",
-    "ID_CONCESION": "10",
-    "ID_GRUPO": "1",
-    "ADAPTADA": "N",
-    "MARCA": "120764",
-    "DIAS_QUE_CIRCULA": "20261127"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "716": {
     "nid": "170026",
@@ -2787,7 +2661,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "125862",
-    "DIAS_QUE_CIRCULA": "20270115"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "717": {
     "nid": "170049",
@@ -2805,7 +2679,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "86863",
-    "DIAS_QUE_CIRCULA": "20270109"
+    "DIAS_QUE_CIRCULA": "20261128"
   },
   "718": {
     "nid": "170113",
@@ -2823,7 +2697,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "719": {
     "nid": "170116",
@@ -2841,7 +2715,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "720": {
     "nid": "170125",
@@ -2859,7 +2733,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   },
   "721": {
     "nid": "170122",
@@ -2877,7 +2751,7 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261130"
   },
   "722": {
     "nid": "170119",
@@ -2895,6 +2769,6 @@
     "ID_GRUPO": "1",
     "ADAPTADA": "S",
     "MARCA": "120760",
-    "DIAS_QUE_CIRCULA": "20261231"
+    "DIAS_QUE_CIRCULA": "20261129"
   }
 }

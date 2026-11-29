@@ -141,6 +141,34 @@
   },
   {
     "Parada": {
+      "DESC_PARADA": "Parc Taulí",
+      "COD_PARADA": 7640,
+      "ID_GRUPO": 1,
+      "ID_PARADA": 7640,
+      "ID_MUNICIPIO": 444017,
+      "MUNICIPIO": "SABADELL",
+      "EXPLOTADORA": "SARBUS",
+      "ID_ZONA": 0,
+      "ZONA": null,
+      "ID_EXPLOTADORA": 1,
+      "UTMX": 425840,
+      "UTMY": 4601124,
+      "LATITUD": 41.556502844016,
+      "LONGITUD": 2.1095646773701,
+      "ID_SUBZONA": null,
+      "SUBZONA": null,
+      "CONCESIONES": null
+    },
+    "ID_GRUPO": 1,
+    "ID_LINEA": 15,
+    "ID_TRAYECTO": 4,
+    "SECUENCIA": 150,
+    "ID_PARADA": 7640,
+    "NKM_ORIGEN": 13.665,
+    "SUBE_BAJA": 3
+  },
+  {
+    "Parada": {
       "DESC_PARADA": "Plaça De Clara Campoamor (estació D´autobusos)",
       "COD_PARADA": 441,
       "ID_GRUPO": 1,
@@ -637,7 +665,7 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 10,
     "ID_PARADA": 12352,
     "NKM_ORIGEN": 0,
@@ -665,10 +693,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 15,
     "ID_PARADA": 5195,
-    "NKM_ORIGEN": 3.773,
+    "NKM_ORIGEN": 4.223,
     "SUBE_BAJA": 1
   },
   {
@@ -693,10 +721,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 20,
     "ID_PARADA": 5180,
-    "NKM_ORIGEN": 3.991,
+    "NKM_ORIGEN": 4.441,
     "SUBE_BAJA": 1
   },
   {
@@ -721,10 +749,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 30,
     "ID_PARADA": 5160,
-    "NKM_ORIGEN": 4.416,
+    "NKM_ORIGEN": 4.866,
     "SUBE_BAJA": 1
   },
   {
@@ -749,10 +777,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 40,
     "ID_PARADA": 5315,
-    "NKM_ORIGEN": 5.128,
+    "NKM_ORIGEN": 5.578,
     "SUBE_BAJA": 1
   },
   {
@@ -777,10 +805,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 45,
     "ID_PARADA": 19930,
-    "NKM_ORIGEN": 5.528,
+    "NKM_ORIGEN": 5.978,
     "SUBE_BAJA": 1
   },
   {
@@ -805,10 +833,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 50,
     "ID_PARADA": 5490,
-    "NKM_ORIGEN": 5.871,
+    "NKM_ORIGEN": 6.321,
     "SUBE_BAJA": 1
   },
   {
@@ -833,10 +861,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 60,
     "ID_PARADA": 5500,
-    "NKM_ORIGEN": 6.404,
+    "NKM_ORIGEN": 6.854,
     "SUBE_BAJA": 1
   },
   {
@@ -861,10 +889,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 70,
     "ID_PARADA": 5510,
-    "NKM_ORIGEN": 7.924,
+    "NKM_ORIGEN": 8.374,
     "SUBE_BAJA": 1
   },
   {
@@ -889,10 +917,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 80,
     "ID_PARADA": 4880,
-    "NKM_ORIGEN": 8.509,
+    "NKM_ORIGEN": 8.959,
     "SUBE_BAJA": 1
   },
   {
@@ -917,10 +945,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 90,
     "ID_PARADA": 4890,
-    "NKM_ORIGEN": 9.168,
+    "NKM_ORIGEN": 9.618,
     "SUBE_BAJA": 1
   },
   {
@@ -945,10 +973,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 100,
     "ID_PARADA": 4900,
-    "NKM_ORIGEN": 9.512,
+    "NKM_ORIGEN": 9.962,
     "SUBE_BAJA": 1
   },
   {
@@ -973,10 +1001,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 110,
     "ID_PARADA": 4910,
-    "NKM_ORIGEN": 9.929,
+    "NKM_ORIGEN": 10.379,
     "SUBE_BAJA": 3
   },
   {
@@ -1001,10 +1029,10 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
+    "ID_TRAYECTO": 10,
     "SECUENCIA": 120,
     "ID_PARADA": 4920,
-    "NKM_ORIGEN": 10.616,
+    "NKM_ORIGEN": 11.066,
     "SUBE_BAJA": 3
   },
   {
@@ -1173,34 +1201,6 @@
     "SECUENCIA": 190,
     "ID_PARADA": 12247,
     "NKM_ORIGEN": 16.325,
-    "SUBE_BAJA": 3
-  },
-  {
-    "Parada": {
-      "DESC_PARADA": "Parc Taulí",
-      "COD_PARADA": 7640,
-      "ID_GRUPO": 1,
-      "ID_PARADA": 7640,
-      "ID_MUNICIPIO": 444017,
-      "MUNICIPIO": "SABADELL",
-      "EXPLOTADORA": "SARBUS",
-      "ID_ZONA": 0,
-      "ZONA": null,
-      "ID_EXPLOTADORA": 1,
-      "UTMX": 425840,
-      "UTMY": 4601124,
-      "LATITUD": 41.556502844016,
-      "LONGITUD": 2.1095646773701,
-      "ID_SUBZONA": null,
-      "SUBZONA": null,
-      "CONCESIONES": null
-    },
-    "ID_GRUPO": 1,
-    "ID_LINEA": 15,
-    "ID_TRAYECTO": 4,
-    "SECUENCIA": 150,
-    "ID_PARADA": 7640,
-    "NKM_ORIGEN": 13.665,
     "SUBE_BAJA": 3
   }
 ]
