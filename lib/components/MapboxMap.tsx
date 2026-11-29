@@ -1,7 +1,7 @@
 "use client";
 
 import type { Map as MapboxGLMap, Marker as MapboxGLMarker } from "mapbox-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { BusStop, UserLocation } from "../types";
 import {
   getLineStopBadgeLabel,
@@ -201,9 +201,17 @@ export function MapboxMap({
 }: MapboxMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapboxGLMap | null>(null);
-  const updateStopMarkersRef = useRef<(() => void) | null>(null);
+  const scheduleStopMarkersUpdateRef = useRef<(() => void) | null>(null);
+  const busStopsById = useMemo(() => {
+    const map = new Map<number, BusStop>();
+    for (const stop of busStops) {
+      map.set(stop.id, stop);
+    }
+    return map;
+  }, [busStops]);
   const currentPropsRef = useRef({
     busStops,
+    busStopsById,
     selectedStopId,
     userLocation,
     isDragging,
@@ -216,9 +224,15 @@ export function MapboxMap({
   const [status, setStatus] = useState<MapStatus>(
     accessToken ? "loading" : "error",
   );
+  const prevCenterTriggerRef = useRef({
+    isDragging,
+    status,
+    userLocation,
+  });
 
   currentPropsRef.current = {
     busStops,
+    busStopsById,
     selectedStopId,
     userLocation,
     isDragging,
@@ -243,6 +257,7 @@ export function MapboxMap({
       number,
       { marker: MapboxGLMarker; signature: string }
     >();
+    let markerUpdateFrame: number | null = null;
 
     const reportError = (error: unknown) => {
       console.error("Mapbox failed to load:", error);
@@ -283,11 +298,19 @@ export function MapboxMap({
             return;
           }
 
-          if (!map.getLayer("bus-stops-unclustered")) {
+          if (
+            !map.getLayer("bus-stops-unclustered") ||
+            !map.isSourceLoaded("bus-stops")
+          ) {
             return;
           }
 
-          let visibleStops: BusStop[] = [];
+          const visibleStops: BusStop[] = [];
+          const visibleStopIds = new Set<number>();
+          const {
+            busStopsById: stopsById,
+            selectedStopId: activeSelectedStopId,
+          } = currentPropsRef.current;
 
           const bounds = map.getBounds();
 
@@ -312,43 +335,47 @@ export function MapboxMap({
                 northEast.lat + latitudeSpan * 0.2,
               ],
             );
-            const unclusteredStopIds = new Set<number>();
+
             for (const feature of map.querySourceFeatures("bus-stops")) {
-              const properties = feature.toJSON().properties;
+              const properties = (
+                feature as { properties?: Record<string, unknown> }
+              ).properties;
               if (properties?.cluster) {
                 continue;
               }
 
               const stopId = Number(properties?.stopId);
-              if (Number.isFinite(stopId)) {
-                unclusteredStopIds.add(stopId);
+              if (!Number.isFinite(stopId) || visibleStopIds.has(stopId)) {
+                continue;
               }
-            }
-            const stopsInViewport = currentPropsRef.current.busStops.filter(
-              (stop) =>
-                unclusteredStopIds.has(stop.id) &&
+
+              const stop = stopsById.get(stopId);
+              if (
+                stop &&
                 Number.isFinite(stop.lat) &&
                 Number.isFinite(stop.lon) &&
-                expandedBounds.contains([stop.lon, stop.lat]),
-            );
-            visibleStops = stopsInViewport;
-
-            const selectedStop = currentPropsRef.current.busStops.find(
-              (stop) =>
-                stop.id === currentPropsRef.current.selectedStopId &&
-                Number.isFinite(stop.lat) &&
-                Number.isFinite(stop.lon),
-            );
+                expandedBounds.contains([stop.lon, stop.lat])
+              ) {
+                visibleStopIds.add(stopId);
+                visibleStops.push(stop);
+              }
+            }
 
             if (
-              selectedStop &&
-              !visibleStops.some((stop) => stop.id === selectedStop.id)
+              activeSelectedStopId !== null &&
+              !visibleStopIds.has(activeSelectedStopId)
             ) {
-              visibleStops = [selectedStop, ...visibleStops];
+              const selectedStop = stopsById.get(activeSelectedStopId);
+              if (
+                selectedStop &&
+                Number.isFinite(selectedStop.lat) &&
+                Number.isFinite(selectedStop.lon)
+              ) {
+                visibleStopIds.add(selectedStop.id);
+                visibleStops.unshift(selectedStop);
+              }
             }
           }
-
-          const visibleStopIds = new Set(visibleStops.map((stop) => stop.id));
 
           for (const [stopId, entry] of stopMarkers) {
             if (!visibleStopIds.has(stopId)) {
@@ -370,17 +397,17 @@ export function MapboxMap({
             if (existingEntry?.signature === signature) {
               existingEntry.marker.setLngLat(position);
               existingEntry.marker.getElement().style.zIndex =
-                stop.id === currentPropsRef.current.selectedStopId ? "1" : "0";
+                stop.id === activeSelectedStopId ? "1" : "0";
               continue;
             }
 
             existingEntry?.marker.remove();
             const element = createBusStopMarkerElement(
               stop,
-              stop.id === currentPropsRef.current.selectedStopId,
+              stop.id === activeSelectedStopId,
               () => {
-                const currentStop = currentPropsRef.current.busStops.find(
-                  (candidate) => candidate.id === stop.id,
+                const currentStop = currentPropsRef.current.busStopsById.get(
+                  stop.id,
                 );
                 if (currentStop) {
                   currentPropsRef.current.onStopClick(currentStop);
@@ -398,7 +425,17 @@ export function MapboxMap({
           }
         };
 
-        updateStopMarkersRef.current = updateStopMarkers;
+        const scheduleStopMarkersUpdate = () => {
+          if (!map || !active || markerUpdateFrame !== null) {
+            return;
+          }
+
+          markerUpdateFrame = window.requestAnimationFrame(() => {
+            markerUpdateFrame = null;
+            updateStopMarkers();
+          });
+        };
+        scheduleStopMarkersUpdateRef.current = scheduleStopMarkersUpdate;
 
         map.on("load", () => {
           if (!active || !map) {
@@ -485,7 +522,7 @@ export function MapboxMap({
 
           hasLoaded = true;
           setStatus("ready");
-          map.once("idle", updateStopMarkers);
+          scheduleStopMarkersUpdate();
         });
 
         map.on("click", "bus-stop-clusters", (event) => {
@@ -515,15 +552,25 @@ export function MapboxMap({
           currentPropsRef.current.setIsDragging(true);
         });
 
+        map.on("sourcedata", (event) => {
+          if (event.sourceId === "bus-stops" && event.isSourceLoaded) {
+            scheduleStopMarkersUpdate();
+          }
+        });
+
+        map.on("move", () => {
+          scheduleStopMarkersUpdate();
+        });
+
         map.on("zoomend", () => {
           if (map) {
             currentPropsRef.current.setZoom(map.getZoom());
-            map.once("idle", updateStopMarkers);
+            scheduleStopMarkersUpdate();
           }
         });
 
         map.on("moveend", () => {
-          map?.once("idle", updateStopMarkers);
+          scheduleStopMarkersUpdate();
         });
 
         map.on("error", (event) => {
@@ -542,7 +589,11 @@ export function MapboxMap({
 
     return () => {
       active = false;
-      updateStopMarkersRef.current = null;
+      scheduleStopMarkersUpdateRef.current = null;
+      if (markerUpdateFrame !== null) {
+        window.cancelAnimationFrame(markerUpdateFrame);
+        markerUpdateFrame = null;
+      }
       for (const entry of stopMarkers.values()) {
         entry.marker.remove();
       }
@@ -560,10 +611,19 @@ export function MapboxMap({
 
     const source = mapRef.current?.getSource("bus-stops");
     if (source?.type === "geojson") {
-      source.setData(createBusStopFeatureCollection(busStops, selectedStopId));
+      source.setData(createBusStopFeatureCollection(busStops, null));
     }
-    mapRef.current?.once("idle", () => updateStopMarkersRef.current?.());
-  }, [busStops, selectedStopId, status]);
+    scheduleStopMarkersUpdateRef.current?.();
+  }, [busStops, status]);
+
+  useEffect(() => {
+    if (status !== "ready") {
+      return;
+    }
+
+    currentPropsRef.current.selectedStopId = selectedStopId;
+    scheduleStopMarkersUpdateRef.current?.();
+  }, [selectedStopId, status]);
 
   useEffect(() => {
     if (status !== "ready") {
@@ -578,6 +638,11 @@ export function MapboxMap({
 
   useEffect(() => {
     const map = mapRef.current;
+    const centerTriggerChanged =
+      prevCenterTriggerRef.current.isDragging !== isDragging ||
+      prevCenterTriggerRef.current.status !== status ||
+      prevCenterTriggerRef.current.userLocation !== userLocation;
+    prevCenterTriggerRef.current = { isDragging, status, userLocation };
 
     if (status !== "ready" || !map) {
       return;
@@ -589,11 +654,13 @@ export function MapboxMap({
       zoom?: number;
     } = { duration: 300 };
 
-    if (!isDragging && userLocation) {
+    const zoomNeedsUpdate = Math.abs(map.getZoom() - zoom) > 0.01;
+
+    if (!isDragging && userLocation && (centerTriggerChanged || zoomNeedsUpdate)) {
       camera.center = [userLocation.lng, userLocation.lat];
     }
 
-    if (Math.abs(map.getZoom() - zoom) > 0.01) {
+    if (zoomNeedsUpdate) {
       camera.zoom = zoom;
     }
 
