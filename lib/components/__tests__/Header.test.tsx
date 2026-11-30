@@ -12,9 +12,7 @@ describe("Header", () => {
         name: "QuanTriga.com",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Mapa interactiu amb parades i horaris actualitzats de/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Dades de")).toBeInTheDocument();
   });
 
   it("puts the highlighted line, uppercased, in the title and subtitle", () => {
@@ -31,9 +29,7 @@ describe("Header", () => {
         name: "QuanTriga.com | Bus N80 temps real",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Properes arribades i parades de la línia N80 de/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Dades de")).toBeInTheDocument();
   });
 
   it("links the brand home and Moventis in the subtitle to the Moventis page", () => {

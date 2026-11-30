@@ -3,7 +3,6 @@
 import { useEffect, useId, useState } from "react";
 import { useShallow } from "zustand/shallow";
 import { useMapStore } from "../store/useMapStore";
-import { useStarredStops } from "../store/useStarredStops";
 import {
   EMPTY_SELECTED_LINES,
   useStopLineFilters,
@@ -11,6 +10,7 @@ import {
 import type { BusStop } from "../types";
 import { trackEvent } from "../utils/analytics";
 import MarkerTimetable from "./MarkerTimetable";
+import { StopFavoriteButton } from "./StopFavoriteButton";
 import { StopLineFilterBar } from "./StopLineFilterBar";
 
 interface Props {
@@ -48,11 +48,6 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
       loadBusStopTimeTable: state.loadBusStopTimeTable,
     })),
   );
-  const starredStopIdsArray = useStarredStops(
-    (state) => state.starredStopIdsArray,
-  );
-  const toggleStar = useStarredStops((state) => state.toggleStar);
-  const starred = starredStopIdsArray.includes(stop.id);
   const selectedLineIds = useStopLineFilters(
     (state) => state.selectedLinesByStop[stop.id] ?? EMPTY_SELECTED_LINES,
   );
@@ -96,17 +91,6 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
-
-  const handleToggleStar = () => {
-    const wasStarred = starred;
-    toggleStar(stop.id);
-    trackEvent("bus_stop_star", {
-      stop_id: stop.id,
-      stop_name: stop.name,
-      action: wasStarred ? "unstar" : "star",
-      bus_lines: stop.buses.join(","),
-    });
-  };
 
   const handleRefresh = () => {
     void loadBusStopTimeTable(stop.id, stop.lineId, stop.zoneId);
@@ -152,17 +136,10 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
             {stop.name}
           </h2>
         </div>
-        <button
-          aria-label={
-            starred ? "Eliminar dels preferits" : "Afegir als preferits"
-          }
+        <StopFavoriteButton
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-2xl hover:bg-white/25"
-          onClick={handleToggleStar}
-          title={starred ? "Eliminar dels preferits" : "Afegir als preferits"}
-          type="button"
-        >
-          {starred ? "★" : "☆"}
-        </button>
+          stop={stop}
+        />
         <button
           aria-label="Tanca els horaris de la parada"
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-2xl hover:bg-white/25"
@@ -226,6 +203,7 @@ export function StopDeparturesSheet({ stop, onClose }: Props) {
             onClearFilter={handleClearFilter}
             onRetry={handleRefresh}
             selectedStopTimetable={filteredTimetable}
+            stopView={{ stopId: stop.id, view: "sheet" }}
           />
         </section>
         {!isLoading && !error && departureCount > 0 && (

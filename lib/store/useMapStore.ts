@@ -70,6 +70,8 @@ function formatScheduledDepartureTime(arrival: {
   throw new Error(`Unexpected scheduled departure time: ${arrival.minutos}`);
 }
 
+let timetableRequestId = 0;
+
 export const useMapStore = create<MapState>()(
   devtools(
     (set, get) => ({
@@ -79,6 +81,7 @@ export const useMapStore = create<MapState>()(
       selectedStopTimetableError: null,
       selectedStopTimetableUpdatedAt: null,
       loadBusStopTimeTable: async (stopId, lineId, zoneId) => {
+        const requestId = ++timetableRequestId;
         set(
           {
             selectedStopTimetable: null,
@@ -100,6 +103,7 @@ export const useMapStore = create<MapState>()(
             );
           }
           const data: BusLineStopTimetable[] = await response.json();
+          if (requestId !== timetableRequestId) return;
 
           const filteredData = get()
             .dataToCustomData(data)
@@ -115,6 +119,7 @@ export const useMapStore = create<MapState>()(
             "setSelectedStopTimetable",
           );
         } catch (error) {
+          if (requestId !== timetableRequestId) return;
           console.error("Error loading bus stop timetable:", error);
           set(
             {
@@ -128,11 +133,14 @@ export const useMapStore = create<MapState>()(
             "setSelectedStopTimetableError",
           );
         } finally {
-          get().setSelectedStopTimetableIsLoading(false);
-          get().setSelectedStopTimetableIsLoaded(true);
+          if (requestId === timetableRequestId) {
+            get().setSelectedStopTimetableIsLoading(false);
+            get().setSelectedStopTimetableIsLoaded(true);
+          }
         }
       },
       clearSelectedBusStopTimetable: () => {
+        timetableRequestId++;
         set(
           {
             selectedStopTimetable: null,

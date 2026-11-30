@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { useBusStopSelection } from "../hooks/useBusStopSelection";
+import type { StopView } from "../store/stopView";
 import type { BusStop, UserLocation } from "../types";
 import { MapboxMap } from "./MapboxMap";
 import { StopDeparturesSheet } from "./StopDeparturesSheet";
@@ -16,6 +17,7 @@ interface MapProps {
   setZoom: (zoom: number) => void;
   onStopSelectionChange: (selected: boolean) => void;
   onMapError: (error: unknown) => void;
+  stopView: StopView;
 }
 
 export function BusMap({
@@ -28,6 +30,7 @@ export function BusMap({
   setZoom,
   onStopSelectionChange,
   onMapError,
+  stopView,
 }: MapProps) {
   const { selectedStopId, selectStop, clearSelection } = useBusStopSelection();
   const selectedStop =
@@ -58,9 +61,15 @@ export function BusMap({
         setIsDragging={setIsDragging}
         setZoom={setZoom}
         onMapError={onMapError}
+        classicStop={stopView === "classic" ? selectedStop : null}
+        onCloseClassicStop={handleCloseStop}
       />
-      {selectedStop && (
-        <StopDeparturesSheet stop={selectedStop} onClose={handleCloseStop} />
+      {selectedStop && stopView === "sheet" && (
+        <StopDeparturesSheet
+          key={selectedStop.id}
+          stop={selectedStop}
+          onClose={handleCloseStop}
+        />
       )}
     </div>
   );

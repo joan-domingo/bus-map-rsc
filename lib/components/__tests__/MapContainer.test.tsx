@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useStopView } from "../../store/stopView";
 import { useMapStore } from "../../store/useMapStore";
 import { useStarredStops } from "../../store/useStarredStops";
 import type { BusStop } from "../../types";
@@ -46,6 +47,7 @@ describe("MapContainer", () => {
       starredStopIdsArray: [],
       showOnlyStarred: false,
     });
+    useStopView.getState().setView("sheet");
     useMapStore.setState({
       selectedStopTimetable: null,
       selectedStopTimetableIsLoading: false,
@@ -114,6 +116,39 @@ describe("MapContainer", () => {
         name: "QuanTriga.com | Bus N80 temps real",
       }),
     ).toBeInTheDocument();
+  });
+
+  it("defaults to the sheet and restores the classic choice on a line map", async () => {
+    const gtag = mock();
+    window.gtag = gtag;
+    const { unmount } = render(<MapContainer allBusStops={busStops} />);
+    const toggle = () => screen.getByRole("button", { name: "Vista clàssica" });
+    expect(toggle()).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-pressed", "true");
+    expect(gtag).toHaveBeenCalledWith("event", "bus_stop_view_switch", {
+      stop_view: "classic",
+    });
+    unmount();
+
+    const savedPreference = localStorage.getItem("bus-stop-view");
+    if (savedPreference === null) throw new Error("Missing saved preference");
+    useStopView.getState().setView("sheet");
+    localStorage.setItem("bus-stop-view", savedPreference);
+    await act(async () => {
+      await useStopView.persist.rehydrate();
+    });
+
+    render(
+      <MapContainer
+        allBusStops={busStops}
+        lineFilter={{ lineStopIds: ["68"], lineName: "N80" }}
+      />,
+    );
+    expect(toggle()).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-pressed", "false");
   });
 
   it("toggles the starred-stop filter and tracks the event", async () => {

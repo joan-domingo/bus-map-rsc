@@ -6,82 +6,76 @@ interface HeaderProps {
   showOnlyStarred: boolean;
   onToggleStarred: () => void;
   highlightedLineName?: string;
+  classicViewToggle?: { enabled: boolean; onToggle: () => void };
 }
 
 export function Header({
   showOnlyStarred,
   onToggleStarred,
   highlightedLineName,
+  classicViewToggle,
 }: HeaderProps) {
   return (
-    <header
-      className="flex flex-row items-center absolute top-0 right-0 left-0 p-1 z-10"
-      style={{ backgroundColor: "rgba(8, 139, 159, 0.8)" }}
-    >
-      <div className="flex flex-col items-center flex-1">
-        <a href="/" className="flex items-center">
+    <header className="absolute inset-x-0 top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 bg-[#066675]/95 px-2 py-0.5 sm:bg-[#088b9f]/80">
+      <div className="relative flex flex-col gap-1 pl-8 sm:pl-10">
+        <a href="/">
           <Image
             src="/busIcon.svg"
             alt=""
             width={32}
             height={32}
-            className="mr-2"
+            className="absolute inset-y-0 left-0 my-auto size-6 sm:size-8"
             aria-hidden
           />
-          <h1 className="text-white text-center text-sm font-semibold mt-1 m-0">
+          <h1 className="text-xs leading-tight font-semibold text-white sm:text-sm">
             {highlightedLineName
               ? `QuanTriga.com | Bus ${highlightedLineName.toUpperCase()} temps real`
               : "QuanTriga.com"}
           </h1>
         </a>
-        <p className="text-white/90 text-center text-[11px] mt-0.5 m-0">
-          {highlightedLineName ? (
-            <>
-              Properes arribades i parades de la línia{" "}
-              {highlightedLineName.toUpperCase()} de{" "}
-              <a
-                href="https://www.moventis.es/ca/temps-real"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-white"
-              >
-                Moventis
-              </a>{" "}
-              al mapa.
-            </>
-          ) : (
-            <>
-              Mapa interactiu amb parades i horaris actualitzats de{" "}
-              <a
-                href="https://www.moventis.es/ca/temps-real"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-white"
-              >
-                Moventis
-              </a>
-              .
-            </>
-          )}
+        <p className="text-[11px] leading-tight text-white/90">
+          Dades de{" "}
+          <a
+            href="https://www.moventis.es/ca/temps-real"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-white"
+          >
+            Moventis
+          </a>
         </p>
       </div>
-      <button
-        className="w-8 h-8 border-none text-white cursor-pointer flex items-center justify-center text-xl hover:bg-white/20 rounded transition-colors mr-2 flex-shrink-0"
-        aria-label={
-          showOnlyStarred
-            ? "Mostrar totes les parades"
-            : "Mostrar només parades preferides"
-        }
-        onClick={onToggleStarred}
-        type="button"
-        title={
-          showOnlyStarred
-            ? "Mostrar totes les parades"
-            : "Mostrar només parades preferides"
-        }
-      >
-        {showOnlyStarred ? "★" : "☆"}
-      </button>
+      <div className="flex items-center gap-1">
+        {classicViewToggle && (
+          <button
+            aria-pressed={classicViewToggle.enabled}
+            className="group flex min-h-11 touch-manipulation items-center whitespace-nowrap"
+            onClick={classicViewToggle.onToggle}
+            type="button"
+          >
+            <span className="rounded-lg border border-white/60 px-2 py-1 text-xs font-semibold text-white group-hover:bg-black/15 group-aria-pressed:bg-white group-aria-pressed:text-[#066675]">
+              Vista clàssica
+            </span>
+          </button>
+        )}
+        <button
+          className="flex size-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded text-xl text-white transition-colors hover:bg-white/20"
+          aria-label={
+            showOnlyStarred
+              ? "Mostrar totes les parades"
+              : "Mostrar només parades preferides"
+          }
+          onClick={onToggleStarred}
+          type="button"
+          title={
+            showOnlyStarred
+              ? "Mostrar totes les parades"
+              : "Mostrar només parades preferides"
+          }
+        >
+          {showOnlyStarred ? "★" : "☆"}
+        </button>
+      </div>
     </header>
   );
 }

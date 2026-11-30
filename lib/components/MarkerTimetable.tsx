@@ -1,3 +1,4 @@
+import type { StopView } from "../store/stopView";
 import type { CustomBusLineJourney, CustomBusLineTimetable } from "../types";
 import {
   buildLinePagePath,
@@ -5,6 +6,7 @@ import {
   lineStopIdToSlug,
 } from "../utils/seo";
 import { BusLineBadge } from "./BusLineBadge";
+import { StopArrivalFeedback } from "./StopArrivalFeedback";
 
 interface Props {
   selectedStopTimetable: CustomBusLineTimetable[] | null;
@@ -15,6 +17,7 @@ interface Props {
   onRetry: () => void;
   isFiltered?: boolean;
   onClearFilter?: () => void;
+  stopView?: { stopId: number; view: StopView };
 }
 
 const COLLAPSED_DEPARTURE_LIMIT = 4;
@@ -123,16 +126,38 @@ function getCompactDestination(
   return formatDestination(matchingDestination ?? destination);
 }
 
-const MarkerTimetable = ({
-  selectedStopTimetable,
-  isLoading,
-  isLoaded,
-  error,
-  expanded,
-  onRetry,
-  isFiltered = false,
-  onClearFilter,
-}: Props) => {
+function getUpcomingDepartures(timetable: CustomBusLineTimetable[]) {
+  const now = new Date();
+  return timetable
+    .flatMap((line) =>
+      line.nextBuses.map((bus, index) => ({
+        bus,
+        index,
+        line,
+        minutesUntilDeparture: getArrivalOffsetMinutes(bus, now),
+      })),
+    )
+    .sort(
+      (first, second) =>
+        first.minutesUntilDeparture - second.minutesUntilDeparture,
+    )
+    .slice(0, COLLAPSED_DEPARTURE_LIMIT);
+}
+
+function renderTimetable(
+  {
+    selectedStopTimetable,
+    isLoading,
+    isLoaded,
+    error,
+    expanded,
+    onRetry,
+    isFiltered = false,
+    onClearFilter,
+    stopView,
+  }: Props,
+  upcomingDepartures: ReturnType<typeof getUpcomingDepartures>,
+) {
   if (isLoading) {
     return (
       <output className="flex items-center justify-center gap-3 p-6 text-black">
@@ -185,28 +210,59 @@ const MarkerTimetable = ({
 
     return (
       <p className="p-6 text-center text-gray-700">
-        Cap autobús previst properament.
+        {stopView?.view === "classic"
+          ? "Cap arribada en temps real disponible."
+          : "Cap autobús previst properament."}
       </p>
     );
   }
 
-  if (!expanded) {
-    const now = new Date();
-    const upcomingDepartures = selectedStopTimetable
-      .flatMap((line) =>
-        line.nextBuses.map((bus, index) => ({
-          bus,
-          index,
-          line,
-          minutesUntilDeparture: getArrivalOffsetMinutes(bus, now),
-        })),
-      )
-      .sort(
-        (first, second) =>
-          first.minutesUntilDeparture - second.minutesUntilDeparture,
-      )
-      .slice(0, COLLAPSED_DEPARTURE_LIMIT);
+  if (!expanded && stopView?.view === "classic") {
+    const groups = new Map<number, typeof upcomingDepartures>();
+    for (const departure of upcomingDepartures) {
+      const lineId = departure.line.lineId;
+      const group = groups.get(lineId);
+      if (group) group.push(departure);
+      else groups.set(lineId, [departure]);
+    }
 
+    return (
+      <div className="flex flex-col gap-1.5">
+        {Array.from(groups, ([lineId, departures]) => {
+          const lineStopId = lineId.toString();
+          return (
+            <section
+              aria-label={`Línia ${getLineStopDisplayName(lineStopId)}`}
+              className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-xl border border-gray-200 bg-white px-2 py-1"
+              key={lineId}
+            >
+              <BusLineBadge
+                className="h-7 min-w-10 text-sm"
+                lineStopId={lineStopId}
+              />
+              <ul className="divide-y divide-gray-100">
+                {departures.map(({ bus, index, line }) => (
+                  <li
+                    className="flex min-h-7 items-center justify-between gap-2"
+                    key={index}
+                  >
+                    <span className="truncate text-sm text-gray-800">
+                      {getCompactDestination(line, bus)}
+                    </span>
+                    <span className="shrink-0 text-base font-bold whitespace-nowrap tabular-nums text-gray-900">
+                      {bus.real && bus.minutesLeft}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    );
+  }
+
+  if (!expanded) {
     return (
       <ul className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white">
         {upcomingDepartures.map(({ bus, index, line }) => {
@@ -319,6 +375,48 @@ const MarkerTimetable = ({
       })}
     </div>
   );
-};
+}
+
+function MarkerTimetable(props: Props) {
+  const { expanded, isLoaded, isLoading, error, stopView } = props;
+  let timetable = props.selectedStopTimetable;
+  if (timetable && stopView?.view === "classic") {
+    timetable = timetable
+      .map((line) => ({
+        ...line,
+        nextBuses: line.nextBuses.filter((bus) => bus.real),
+      }))
+      .filter((line) => line.nextBuses.length > 0);
+  }
+
+  const ready = isLoaded && !isLoading && !error && timetable;
+  const upcomingDepartures =
+    ready && !expanded ? getUpcomingDepartures(ready) : [];
+  const liveCount =
+    ready && expanded
+      ? ready.reduce(
+          (count, line) =>
+            count + line.nextBuses.filter((bus) => bus.real).length,
+          0,
+        )
+      : upcomingDepartures.filter(({ bus }) => bus.real).length;
+
+  return (
+    <>
+      {renderTimetable(
+        { ...props, selectedStopTimetable: timetable },
+        upcomingDepartures,
+      )}
+      {stopView && (
+        <StopArrivalFeedback
+          key={`${stopView.view}-${stopView.stopId}`}
+          {...stopView}
+          liveCount={liveCount}
+          showPrompt={Boolean(ready)}
+        />
+      )}
+    </>
+  );
+}
 
 export default MarkerTimetable;

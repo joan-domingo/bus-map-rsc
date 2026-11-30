@@ -1,6 +1,10 @@
 "use client";
 
-import type { Map as MapboxGLMap, Marker as MapboxGLMarker } from "mapbox-gl";
+import type {
+  Map as MapboxGLMap,
+  Marker as MapboxGLMarker,
+  Popup as MapboxGLPopup,
+} from "mapbox-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BusStop, UserLocation } from "../types";
 import {
@@ -8,6 +12,7 @@ import {
   getLineStopColor,
   getLineStopTextColor,
 } from "../utils/seo";
+import { MapboxStopPopup } from "./MapboxStopPopup";
 
 interface MapboxMapProps {
   accessToken?: string;
@@ -20,6 +25,8 @@ interface MapboxMapProps {
   setIsDragging: (isDragging: boolean) => void;
   setZoom: (zoom: number) => void;
   onMapError: (error: unknown) => void;
+  classicStop?: BusStop | null;
+  onCloseClassicStop?: () => void;
 }
 
 type MapStatus = "loading" | "ready" | "error";
@@ -198,9 +205,15 @@ export function MapboxMap({
   setIsDragging,
   setZoom,
   onMapError,
+  classicStop,
+  onCloseClassicStop,
 }: MapboxMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapboxGLMap | null>(null);
+  const popupClassRef = useRef<typeof MapboxGLPopup | null>(null);
+  const stopMarkersRef = useRef(
+    new Map<number, { marker: MapboxGLMarker; signature: string }>(),
+  );
   const scheduleStopMarkersUpdateRef = useRef<(() => void) | null>(null);
   const busStopsById = useMemo(() => {
     const map = new Map<number, BusStop>();
@@ -253,10 +266,7 @@ export function MapboxMap({
     let active = true;
     let hasLoaded = false;
     let map: MapboxGLMap | undefined;
-    const stopMarkers = new Map<
-      number,
-      { marker: MapboxGLMarker; signature: string }
-    >();
+    const stopMarkers = stopMarkersRef.current;
     let markerUpdateFrame: number | null = null;
 
     const reportError = (error: unknown) => {
@@ -287,6 +297,7 @@ export function MapboxMap({
           attributionControl: false,
         });
         mapRef.current = map;
+        popupClassRef.current = mapboxgl.Popup;
 
         map.addControl(
           new mapboxgl.NavigationControl({ showCompass: false, showZoom: false }),
@@ -597,9 +608,11 @@ export function MapboxMap({
       for (const entry of stopMarkers.values()) {
         entry.marker.remove();
       }
+      stopMarkers.clear();
       map?.remove();
       if (mapRef.current === map) {
         mapRef.current = null;
+        popupClassRef.current = null;
       }
     };
   }, [accessToken]);
@@ -698,6 +711,23 @@ export function MapboxMap({
         aria-label="Mapa interactiu de Mapbox"
         className="h-full w-full"
       />
+      {status === "ready" &&
+        mapRef.current &&
+        popupClassRef.current &&
+        classicStop &&
+        onCloseClassicStop && (
+          <MapboxStopPopup
+            key={classicStop.id}
+            map={mapRef.current}
+            Popup={popupClassRef.current}
+            stop={classicStop}
+            markerHeight={
+              stopMarkersRef.current.get(classicStop.id)?.marker.getElement()
+                .offsetHeight ?? 0
+            }
+            onClose={onCloseClassicStop}
+          />
+        )}
       {status === "loading" && (
         <output
           aria-live="polite"

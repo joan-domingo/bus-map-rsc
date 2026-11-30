@@ -59,6 +59,34 @@ describe("useMapStore", () => {
     });
   });
 
+  it("ignores an older response while a newer stop is loading", async () => {
+    const older = Promise.withResolvers<Response>();
+    const newer = Promise.withResolvers<Response>();
+    globalThis.fetch = Object.assign(
+      mock()
+        .mockImplementationOnce(() => older.promise)
+        .mockImplementationOnce(() => newer.promise),
+      { preconnect: originalFetch.preconnect },
+    );
+    const { loadBusStopTimeTable } = useMapStore.getState();
+    const first = loadBusStopTimeTable(1, 1, 1);
+    const second = loadBusStopTimeTable(2, 1, 1);
+
+    older.resolve(response(liveAndScheduledData));
+    await first;
+    expect(useMapStore.getState()).toMatchObject({
+      selectedStopTimetableIsLoading: true,
+      selectedStopTimetable: null,
+    });
+
+    newer.resolve(response([]));
+    await second;
+    expect(useMapStore.getState()).toMatchObject({
+      selectedStopTimetableIsLoaded: true,
+      selectedStopTimetable: [],
+    });
+  });
+
   it("sets loading state", () => {
     useMapStore.getState().setSelectedStopTimetableIsLoading(true);
     expect(useMapStore.getState().selectedStopTimetableIsLoading).toBe(true);

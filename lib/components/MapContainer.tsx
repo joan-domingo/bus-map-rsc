@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useGeolocation } from "../hooks/useGeolocation";
+import { useStopView } from "../store/stopView";
 import { useStarredStops } from "../store/useStarredStops";
 import type { BusStop } from "../types";
 import { trackEvent } from "../utils/analytics";
@@ -38,6 +39,8 @@ export function MapContainer({
   const setShowOnlyStarred = useStarredStops(
     (state) => state.setShowOnlyStarred,
   );
+  const stopView = useStopView((state) => state.view);
+  const setStopView = useStopView((state) => state.setView);
 
   const [isDragging, setIsDragging] = useState(false);
   const [zoom, setZoom] = useState(15);
@@ -75,6 +78,12 @@ export function MapContainer({
     console.error("Mapbox failed to load:", error);
   }, []);
 
+  const handleToggleStopView = () => {
+    const nextView = stopView === "classic" ? "sheet" : "classic";
+    setStopView(nextView);
+    trackEvent("bus_stop_view_switch", { stop_view: nextView });
+  };
+
   if (locationError) {
     // Show error if geolocation fails
     console.warn("Geolocation error:", locationError);
@@ -86,6 +95,10 @@ export function MapContainer({
         showOnlyStarred={showOnlyStarred}
         onToggleStarred={handleToggleStarred}
         highlightedLineName={lineFilter?.lineName}
+        classicViewToggle={{
+          enabled: stopView === "classic",
+          onToggle: handleToggleStopView,
+        }}
       />
       <BusMap
         accessToken={accessToken}
@@ -97,6 +110,7 @@ export function MapContainer({
         setZoom={setZoom}
         onStopSelectionChange={setIsStopSelected}
         onMapError={handleMapError}
+        stopView={stopView}
       />
       <LocationButton
         onClick={handleLocationButtonClick}
