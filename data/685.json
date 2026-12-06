@@ -238,7 +238,7 @@
       },
       {
         "Parada": {
-          "DESC_PARADA": "Vall D'aran - Remolar",
+          "DESC_PARADA": "Vall D'aran - Av. Remolar",
           "COD_PARADA": 7003288,
           "ID_GRUPO": 1,
           "ID_PARADA": 24671,
@@ -647,7 +647,7 @@
       },
       {
         "Parada": {
-          "DESC_PARADA": "Vall D'aran - Remolar",
+          "DESC_PARADA": "Vall D'aran - Av. Remolar",
           "COD_PARADA": 7003289,
           "ID_GRUPO": 1,
           "ID_PARADA": 24672,

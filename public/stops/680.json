@@ -1317,6 +1317,34 @@
   },
   {
     "Parada": {
+      "DESC_PARADA": "Plaça de La Remunta",
+      "COD_PARADA": 7110376,
+      "ID_GRUPO": 1,
+      "ID_PARADA": 24930,
+      "ID_MUNICIPIO": 471020,
+      "MUNICIPIO": "L'HOSPITALET DE LLOBREGAT",
+      "EXPLOTADORA": "SARBUS",
+      "ID_ZONA": 0,
+      "ZONA": null,
+      "ID_EXPLOTADORA": 1,
+      "UTMX": 424447,
+      "UTMY": 4579238,
+      "LATITUD": 41.359288056723,
+      "LONGITUD": 2.0956219592126,
+      "ID_SUBZONA": null,
+      "SUBZONA": null,
+      "CONCESIONES": null
+    },
+    "ID_GRUPO": 1,
+    "ID_LINEA": 680,
+    "ID_TRAYECTO": 1016,
+    "SECUENCIA": 455,
+    "ID_PARADA": 24930,
+    "NKM_ORIGEN": 14.725,
+    "SUBE_BAJA": 1
+  },
+  {
+    "Parada": {
       "DESC_PARADA": "Francesc Moragas - Josep Prats",
       "COD_PARADA": 7106867,
       "ID_GRUPO": 1,

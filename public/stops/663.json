@@ -1121,7 +1121,7 @@
   },
   {
     "Parada": {
-      "DESC_PARADA": "Service Center Sentit Barcelona",
+      "DESC_PARADA": "112403 SERVICE CENTER",
       "COD_PARADA": 112403,
       "ID_GRUPO": 1,
       "ID_PARADA": 23423,
@@ -1131,10 +1131,10 @@
       "ID_ZONA": 0,
       "ZONA": null,
       "ID_EXPLOTADORA": 1,
-      "UTMX": 41,
-      "UTMY": 2,
-      "LATITUD": 41.322350290859,
-      "LONGITUD": 2.1364167212839,
+      "UTMX": 427717,
+      "UTMY": 4575172,
+      "LATITUD": 41.322969,
+      "LONGITUD": 2.135201,
       "ID_SUBZONA": null,
       "SUBZONA": null,
       "CONCESIONES": null

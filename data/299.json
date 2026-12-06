@@ -1465,6 +1465,34 @@
       },
       {
         "Parada": {
+          "DESC_PARADA": "Uab Lletres i Psicologia",
+          "COD_PARADA": 3980,
+          "ID_GRUPO": 1,
+          "ID_PARADA": 3980,
+          "ID_MUNICIPIO": 447068,
+          "MUNICIPIO": "CERDANYOLA DEL VALLES",
+          "EXPLOTADORA": "SARBUS",
+          "ID_ZONA": 0,
+          "ZONA": null,
+          "ID_EXPLOTADORA": 1,
+          "UTMX": 425666,
+          "UTMY": 4595292,
+          "LATITUD": 41.503988965609,
+          "LONGITUD": 2.1082116583499,
+          "ID_SUBZONA": null,
+          "SUBZONA": null,
+          "CONCESIONES": null
+        },
+        "ID_GRUPO": 1,
+        "ID_LINEA": 299,
+        "ID_TRAYECTO": 1,
+        "SECUENCIA": 23,
+        "ID_PARADA": 3980,
+        "NKM_ORIGEN": 2.05,
+        "SUBE_BAJA": 2
+      },
+      {
+        "Parada": {
           "DESC_PARADA": "Uab-cíències",
           "COD_PARADA": 9733,
           "ID_GRUPO": 1,

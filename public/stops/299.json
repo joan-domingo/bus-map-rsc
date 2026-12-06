@@ -413,11 +413,11 @@
     },
     "ID_GRUPO": 1,
     "ID_LINEA": 299,
-    "ID_TRAYECTO": 202,
-    "SECUENCIA": 130,
+    "ID_TRAYECTO": 1,
+    "SECUENCIA": 23,
     "ID_PARADA": 3980,
-    "NKM_ORIGEN": 15.334,
-    "SUBE_BAJA": 3
+    "NKM_ORIGEN": 2.05,
+    "SUBE_BAJA": 2
   },
   {
     "Parada": {
