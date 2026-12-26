@@ -19,8 +19,8 @@ interface MapboxMapProps {
   busStops: BusStop[];
   selectedStopId: number | null;
   userLocation: UserLocation | undefined;
-  isDragging: boolean;
   zoom: number;
+  locationRequestId: number;
   onStopClick: (stop: BusStop) => void;
   setIsDragging: (isDragging: boolean) => void;
   setZoom: (zoom: number) => void;
@@ -194,13 +194,31 @@ function createUserLocationFeatureCollection(
   };
 }
 
+type LocationCameraUpdateReason = "automatic" | "requested";
+
+export function getLocationCameraOptions(
+  userLocation: UserLocation | undefined,
+  reason: LocationCameraUpdateReason,
+  hasUserInteracted: boolean,
+) {
+  if (!userLocation || (reason === "automatic" && hasUserInteracted)) {
+    return null;
+  }
+
+  return {
+    center: [userLocation.lng, userLocation.lat] as [number, number],
+    duration: 300,
+    ...(reason === "requested" ? { zoom: 18 } : {}),
+  };
+}
+
 export function MapboxMap({
   accessToken,
   busStops,
   selectedStopId,
   userLocation,
-  isDragging,
   zoom,
+  locationRequestId,
   onStopClick,
   setIsDragging,
   setZoom,
@@ -211,6 +229,8 @@ export function MapboxMap({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapboxGLMap | null>(null);
   const popupClassRef = useRef<typeof MapboxGLPopup | null>(null);
+  const hasUserInteractedRef = useRef(false);
+  const lastLocationRequestIdRef = useRef(0);
   const stopMarkersRef = useRef(
     new Map<number, { marker: MapboxGLMarker; signature: string }>(),
   );
@@ -227,7 +247,6 @@ export function MapboxMap({
     busStopsById,
     selectedStopId,
     userLocation,
-    isDragging,
     zoom,
     onStopClick,
     setIsDragging,
@@ -238,7 +257,6 @@ export function MapboxMap({
     accessToken ? "loading" : "error",
   );
   const prevCenterTriggerRef = useRef({
-    isDragging,
     status,
     userLocation,
   });
@@ -248,7 +266,6 @@ export function MapboxMap({
     busStopsById,
     selectedStopId,
     userLocation,
-    isDragging,
     zoom,
     onStopClick,
     setIsDragging,
@@ -298,9 +315,13 @@ export function MapboxMap({
         });
         mapRef.current = map;
         popupClassRef.current = mapboxgl.Popup;
+        hasUserInteractedRef.current = false;
 
         map.addControl(
-          new mapboxgl.NavigationControl({ showCompass: false, showZoom: false }),
+          new mapboxgl.NavigationControl({
+            showCompass: false,
+            showZoom: false,
+          }),
           "top-right",
         );
 
@@ -421,6 +442,7 @@ export function MapboxMap({
                   stop.id,
                 );
                 if (currentStop) {
+                  hasUserInteractedRef.current = true;
                   currentPropsRef.current.onStopClick(currentStop);
                 }
               },
@@ -541,6 +563,7 @@ export function MapboxMap({
             return;
           }
 
+          hasUserInteractedRef.current = true;
           map.easeTo({
             center: event.lngLat,
             zoom: Math.min(map.getZoom() + 2, 16),
@@ -559,7 +582,14 @@ export function MapboxMap({
           }
         });
 
+        map.on("zoomstart", (event) => {
+          if (event.originalEvent) {
+            hasUserInteractedRef.current = true;
+          }
+        });
+
         map.on("dragstart", () => {
+          hasUserInteractedRef.current = true;
           currentPropsRef.current.setIsDragging(true);
         });
 
@@ -650,37 +680,56 @@ export function MapboxMap({
   }, [status, userLocation]);
 
   useEffect(() => {
-    const map = mapRef.current;
     const centerTriggerChanged =
-      prevCenterTriggerRef.current.isDragging !== isDragging ||
       prevCenterTriggerRef.current.status !== status ||
       prevCenterTriggerRef.current.userLocation !== userLocation;
-    prevCenterTriggerRef.current = { isDragging, status, userLocation };
+    prevCenterTriggerRef.current = { status, userLocation };
+    const map = mapRef.current;
+    const locationRequestPending =
+      locationRequestId > lastLocationRequestIdRef.current;
 
-    if (status !== "ready" || !map) {
+    if (
+      status !== "ready" ||
+      !map ||
+      locationRequestPending ||
+      !centerTriggerChanged
+    ) {
       return;
     }
 
-    const camera: {
-      center?: [number, number];
-      duration: number;
-      zoom?: number;
-    } = { duration: 300 };
-
-    const zoomNeedsUpdate = Math.abs(map.getZoom() - zoom) > 0.01;
-
-    if (!isDragging && userLocation && (centerTriggerChanged || zoomNeedsUpdate)) {
-      camera.center = [userLocation.lng, userLocation.lat];
-    }
-
-    if (zoomNeedsUpdate) {
-      camera.zoom = zoom;
-    }
-
-    if (camera.center || camera.zoom !== undefined) {
+    const camera = getLocationCameraOptions(
+      userLocation,
+      "automatic",
+      hasUserInteractedRef.current,
+    );
+    if (camera) {
       map.easeTo(camera);
     }
-  }, [isDragging, status, userLocation, zoom]);
+  }, [locationRequestId, status, userLocation]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (
+      status !== "ready" ||
+      !map ||
+      locationRequestId <= lastLocationRequestIdRef.current
+    ) {
+      return;
+    }
+
+    const camera = getLocationCameraOptions(
+      userLocation,
+      "requested",
+      hasUserInteractedRef.current,
+    );
+    if (!camera) {
+      return;
+    }
+
+    lastLocationRequestIdRef.current = locationRequestId;
+    hasUserInteractedRef.current = true;
+    map.easeTo(camera);
+  }, [locationRequestId, status, userLocation]);
 
   if (!accessToken) {
     return (

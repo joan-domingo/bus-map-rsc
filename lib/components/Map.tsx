@@ -11,8 +11,8 @@ interface MapProps {
   accessToken?: string;
   busStops: BusStop[];
   userLocation: UserLocation | undefined;
-  isDragging: boolean;
   zoom: number;
+  locationRequestId: number;
   setIsDragging: (isDragging: boolean) => void;
   setZoom: (zoom: number) => void;
   onStopSelectionChange: (selected: boolean) => void;
@@ -24,8 +24,8 @@ export function BusMap({
   accessToken,
   busStops,
   userLocation,
-  isDragging,
   zoom,
+  locationRequestId,
   setIsDragging,
   setZoom,
   onStopSelectionChange,
@@ -55,8 +55,8 @@ export function BusMap({
         busStops={busStops}
         selectedStopId={selectedStopId}
         userLocation={userLocation}
-        isDragging={isDragging}
         zoom={zoom}
+        locationRequestId={locationRequestId}
         onStopClick={handleSelectStop}
         setIsDragging={setIsDragging}
         setZoom={setZoom}

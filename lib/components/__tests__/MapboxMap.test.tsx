@@ -4,6 +4,7 @@ import type { BusStop } from "../../types";
 import {
   createBusStopFeatureCollection,
   createBusStopMarkerElement,
+  getLocationCameraOptions,
   MapboxMap,
 } from "../MapboxMap";
 
@@ -81,6 +82,35 @@ describe("createBusStopMarkerElement", () => {
   });
 });
 
+describe("getLocationCameraOptions", () => {
+  const userLocation = { lat: 41.5, lng: 2.1 };
+
+  it("automatically recenters without changing zoom before map interaction", () => {
+    expect(getLocationCameraOptions(userLocation, "automatic", false)).toEqual({
+      center: [2.1, 41.5],
+      duration: 300,
+    });
+  });
+
+  it("ignores automatic location updates after map interaction", () => {
+    expect(
+      getLocationCameraOptions(userLocation, "automatic", true),
+    ).toBeNull();
+  });
+
+  it("honors an explicit location request after map interaction", () => {
+    expect(getLocationCameraOptions(userLocation, "requested", true)).toEqual({
+      center: [2.1, 41.5],
+      duration: 300,
+      zoom: 18,
+    });
+  });
+
+  it("does not create a camera update without a location", () => {
+    expect(getLocationCameraOptions(undefined, "requested", false)).toBeNull();
+  });
+});
+
 describe("MapboxMap", () => {
   it("explains how to configure a token when one is missing", () => {
     render(
@@ -89,8 +119,8 @@ describe("MapboxMap", () => {
         busStops={busStops}
         selectedStopId={null}
         userLocation={undefined}
-        isDragging={false}
         zoom={15}
+        locationRequestId={0}
         onStopClick={() => {}}
         setIsDragging={() => {}}
         setZoom={() => {}}

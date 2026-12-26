@@ -44,6 +44,7 @@ export function MapContainer({
 
   const [isDragging, setIsDragging] = useState(false);
   const [zoom, setZoom] = useState(15);
+  const [locationRequestId, setLocationRequestId] = useState(0);
   const [isStopSelected, setIsStopSelected] = useState(false);
 
   // Memoize the starred set separately to avoid recreating it unnecessarily
@@ -62,7 +63,7 @@ export function MapContainer({
       current_zoom: zoom,
     });
     setIsDragging(false);
-    setZoom(18);
+    setLocationRequestId((requestId) => requestId + 1);
   }, [zoom]);
 
   const handleToggleStarred = useCallback(() => {
@@ -104,9 +105,9 @@ export function MapContainer({
         accessToken={accessToken}
         busStops={filteredBusStops}
         userLocation={userLocation ?? undefined}
-        isDragging={isDragging}
         setIsDragging={setIsDragging}
         zoom={zoom}
+        locationRequestId={locationRequestId}
         setZoom={setZoom}
         onStopSelectionChange={setIsStopSelected}
         onMapError={handleMapError}
