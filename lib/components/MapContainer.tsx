@@ -82,7 +82,6 @@ export function MapContainer({
   const handleToggleStopView = () => {
     const nextView = stopView === "classic" ? "sheet" : "classic";
     setStopView(nextView);
-    trackEvent("bus_stop_view_switch", { stop_view: nextView });
   };
 
   if (locationError) {

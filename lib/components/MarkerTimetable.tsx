@@ -6,7 +6,6 @@ import {
   lineStopIdToSlug,
 } from "../utils/seo";
 import { BusLineBadge } from "./BusLineBadge";
-import { StopArrivalFeedback } from "./StopArrivalFeedback";
 
 interface Props {
   selectedStopTimetable: CustomBusLineTimetable[] | null;
@@ -392,30 +391,10 @@ function MarkerTimetable(props: Props) {
   const ready = isLoaded && !isLoading && !error && timetable;
   const upcomingDepartures =
     ready && !expanded ? getUpcomingDepartures(ready) : [];
-  const liveCount =
-    ready && expanded
-      ? ready.reduce(
-          (count, line) =>
-            count + line.nextBuses.filter((bus) => bus.real).length,
-          0,
-        )
-      : upcomingDepartures.filter(({ bus }) => bus.real).length;
 
-  return (
-    <>
-      {renderTimetable(
-        { ...props, selectedStopTimetable: timetable },
-        upcomingDepartures,
-      )}
-      {stopView && (
-        <StopArrivalFeedback
-          key={`${stopView.view}-${stopView.stopId}`}
-          {...stopView}
-          liveCount={liveCount}
-          showPrompt={Boolean(ready)}
-        />
-      )}
-    </>
+  return renderTimetable(
+    { ...props, selectedStopTimetable: timetable },
+    upcomingDepartures,
   );
 }
 

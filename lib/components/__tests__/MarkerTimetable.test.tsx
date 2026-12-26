@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import type { CustomBusLineTimetable } from "../../types";
 import MarkerTimetable from "../MarkerTimetable";
 
@@ -48,48 +47,6 @@ function getClockTimeAfter(minutes: number): string {
 describe("MarkerTimetable", () => {
   afterEach(() => {
     window.gtag = undefined;
-    localStorage.removeItem("bus-stop-view-feedback-v1:classic");
-    localStorage.removeItem("bus-stop-view-feedback-v1:sheet");
-  });
-
-  it("remembers a response across openings and still allows the other view to be rated", async () => {
-    const gtag = mock();
-    window.gtag = gtag;
-    const classic = renderTimetable({
-      expanded: false,
-      stopView: { stopId: 7, view: "classic" },
-    });
-    await userEvent.click(screen.getByRole("button", { name: "Sí" }));
-    classic.unmount();
-
-    const reopened = renderTimetable({
-      expanded: false,
-      stopView: { stopId: 8, view: "classic" },
-    });
-    expect(screen.queryByRole("button", { name: "Sí" })).toBeNull();
-    expect(gtag).toHaveBeenCalledWith("event", "bus_stop_live_arrivals_shown", {
-      stop_id: 8,
-      stop_view: "classic",
-      live_count: 2,
-    });
-    reopened.unmount();
-
-    renderTimetable({ stopView: { stopId: 8, view: "sheet" } });
-    await userEvent.click(screen.getByRole("button", { name: "No" }));
-    expect(
-      gtag.mock.calls.filter(([, name]) => name === "bus_stop_view_feedback"),
-    ).toEqual([
-      [
-        "event",
-        "bus_stop_view_feedback",
-        { stop_id: 7, stop_view: "classic", useful: "yes" },
-      ],
-      [
-        "event",
-        "bus_stop_view_feedback",
-        { stop_id: 8, stop_view: "sheet", useful: "no" },
-      ],
-    ]);
   });
 
   it("groups classic arrivals by line, starting with the line due soonest", () => {
@@ -120,10 +77,10 @@ describe("MarkerTimetable", () => {
     expect(within(second).getByText("6 min")).toBeVisible();
   });
 
-  it("shows only live arrivals in the classic view and records one answer across refreshes", async () => {
+  it("shows only live arrivals in the classic view without experiment feedback", () => {
     const gtag = mock();
     window.gtag = gtag;
-    const { rerender, props } = renderTimetable({
+    renderTimetable({
       expanded: false,
       stopView: { stopId: 7, view: "classic" },
     });
@@ -131,38 +88,13 @@ describe("MarkerTimetable", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByText("6 min")).toBeVisible();
     expect(screen.queryByText("14:56")).toBeNull();
-    expect(gtag.mock.calls).toEqual([
-      ["event", "bus_stop_view_open", { stop_id: 7, stop_view: "classic" }],
-      [
-        "event",
-        "bus_stop_live_arrivals_shown",
-        {
-          stop_id: 7,
-          stop_view: "classic",
-          live_count: 2,
-        },
-      ],
-    ]);
-
-    await userEvent.click(screen.getByRole("button", { name: "Sí" }));
-    rerender(<MarkerTimetable {...props} isLoading />);
-    rerender(<MarkerTimetable {...props} />);
-    expect(screen.queryByRole("button", { name: "Sí" })).toBeNull();
-    expect(screen.getByText("Gràcies per la teva opinió.")).toBeVisible();
-    expect(gtag.mock.calls.slice(2)).toEqual([
-      [
-        "event",
-        "bus_stop_view_feedback",
-        {
-          stop_id: 7,
-          stop_view: "classic",
-          useful: "yes",
-        },
-      ],
-    ]);
+    expect(
+      screen.queryByText("Ha estat fàcil trobar el teu proper bus?"),
+    ).not.toBeInTheDocument();
+    expect(gtag).not.toHaveBeenCalled();
   });
 
-  it("allows feedback when there are no live arrivals without reporting any", async () => {
+  it("does not show experiment feedback when there are no live arrivals", () => {
     const gtag = mock();
     window.gtag = gtag;
     renderTimetable({
@@ -182,22 +114,13 @@ describe("MarkerTimetable", () => {
     expect(
       screen.getByText("Cap arribada en temps real disponible."),
     ).toBeVisible();
-    await userEvent.click(screen.getByRole("button", { name: "No" }));
-    expect(gtag.mock.calls).toEqual([
-      ["event", "bus_stop_view_open", { stop_id: 7, stop_view: "classic" }],
-      [
-        "event",
-        "bus_stop_view_feedback",
-        {
-          stop_id: 7,
-          stop_view: "classic",
-          useful: "no",
-        },
-      ],
-    ]);
+    expect(
+      screen.queryByText("Ha estat fàcil trobar el teu proper bus?"),
+    ).not.toBeInTheDocument();
+    expect(gtag).not.toHaveBeenCalled();
   });
 
-  it("reports live arrivals in the sheet only once they are rendered", () => {
+  it("shows live arrivals in the sheet without experiment analytics", () => {
     const gtag = mock();
     window.gtag = gtag;
     const line = mockTimetableData[0];
@@ -219,19 +142,14 @@ describe("MarkerTimetable", () => {
       ],
     });
     expect(screen.queryByText("14 min")).toBeNull();
-    expect(gtag).toHaveBeenCalledTimes(1);
+    expect(gtag).not.toHaveBeenCalled();
 
     rerender(<MarkerTimetable {...props} expanded />);
     expect(screen.getByText("14 min")).toBeVisible();
-    expect(gtag).toHaveBeenLastCalledWith(
-      "event",
-      "bus_stop_live_arrivals_shown",
-      {
-        stop_id: 7,
-        stop_view: "sheet",
-        live_count: 1,
-      },
-    );
+    expect(
+      screen.queryByText("Ha estat fàcil trobar el teu proper bus?"),
+    ).not.toBeInTheDocument();
+    expect(gtag).not.toHaveBeenCalled();
   });
   it("shows a loading status while arrivals are being fetched", () => {
     renderTimetable({ isLoading: true, isLoaded: false });

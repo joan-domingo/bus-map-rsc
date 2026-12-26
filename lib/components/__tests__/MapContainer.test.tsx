@@ -127,9 +127,8 @@ describe("MapContainer", () => {
 
     await userEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-pressed", "true");
-    expect(gtag).toHaveBeenCalledWith("event", "bus_stop_view_switch", {
-      stop_view: "classic",
-    });
+    expect(useStopView.getState().view).toBe("classic");
+    expect(gtag).not.toHaveBeenCalled();
     unmount();
 
     const savedPreference = localStorage.getItem("bus-stop-view");
