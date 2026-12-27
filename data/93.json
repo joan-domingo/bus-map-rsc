@@ -9,7 +9,7 @@
     "PRINCIPAL": "S",
     "SENTIDO": "I",
     "INI_TRAYECTO": 75,
-    "FIN_TRAYECTO": 390,
+    "FIN_TRAYECTO": 1470,
     "ID_TRAYECTO_CONCAT": null,
     "TrayectosDet": [
       {
