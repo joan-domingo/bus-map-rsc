@@ -51,8 +51,19 @@ describe("root metadata", () => {
     for (const keyword of ["n80", "c30", "c18", "806", "moventis temps real"]) {
       expect(keywords).toContain(keyword);
     }
-    for (const town of ["cerdanyola", "sabadell", "terrassa", "barcelona"]) {
-      expect(keywords).toContain(town);
+    for (const area of [
+      "cerdanyola",
+      "sabadell",
+      "terrassa",
+      "barcelona",
+      "alt penedès",
+      "garraf",
+      "costa brava",
+      "lleida",
+      "maresme",
+      "pamplona",
+    ]) {
+      expect(keywords).toContain(area);
     }
   });
 

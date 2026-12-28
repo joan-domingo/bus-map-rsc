@@ -43,6 +43,15 @@ describe("StructuredData", () => {
     expect(website.inLanguage).toBe("ca");
   });
 
+  it("describes service coverage across multiple Moventis zones", () => {
+    const { container } = render(<StructuredData />);
+    const [webApplication, , website] = readJsonLd(container);
+
+    expect(webApplication.description).toContain("Alt Penedès");
+    expect(webApplication.description).toContain("Pamplona");
+    expect(website.description).toContain("Catalunya i Navarra");
+  });
+
   it("points the site search action at the lines index", () => {
     const { container } = render(<StructuredData />);
 

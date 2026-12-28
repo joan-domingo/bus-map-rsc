@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "QuanTriga.com - Temps Real Autobusos",
     short_name: "QuanTriga",
     description:
-      "Consulta en temps real l'arribada dels propers busos a Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat i altres municipis del Vallès.",
+      "Consulta els horaris i les arribades en temps real dels autobusos Moventis a diverses zones de Catalunya i Navarra: Alt Penedès, Baix Penedès, Barcelona, Carrilets, Garraf, Girona / Costa Brava, Lleida, Llobregat, Maresme, Pamplona i el Vallès.",
     start_url: "/",
     display: "standalone",
     background_color: "#088b9f",
@@ -23,4 +23,3 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "any",
   };
 }
-

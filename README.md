@@ -1,9 +1,11 @@
 # QuanTriga.com
 
-QuanTriga.com is a real-time Moventis bus map for stops and lines around the
-Barcelona metropolitan area. The interface is in Catalan and includes
-line-specific pages, live arrivals, starred stops, location-based navigation,
-and two stop views.
+QuanTriga.com is a real-time Moventis bus map for stops and lines across
+service areas in Catalonia and Navarra, including Alt Penedès, Baix Penedès,
+Barcelona, Carrilets, Garraf, Girona/Costa Brava, Lleida, Llobregat, Maresme,
+Pamplona, and the Vallès. The interface is in Catalan and includes line-specific
+pages, live arrivals, starred stops, location-based navigation, and two stop
+views.
 
 ## Requirements
 

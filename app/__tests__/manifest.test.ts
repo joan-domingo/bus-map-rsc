@@ -21,6 +21,12 @@ describe("manifest", () => {
     expect(value.theme_color).toBe("#088b9f");
   });
 
+  it("describes Moventis service areas beyond Barcelona and the Vallès", () => {
+    expect(value.description).toContain("Catalunya i Navarra");
+    expect(value.description).toContain("Pamplona");
+    expect(value.description).toContain("Girona / Costa Brava");
+  });
+
   it("ships a scalable icon and transport categories", () => {
     expect(value.icons).toEqual([
       { src: "/busIcon.svg", sizes: "any", type: "image/svg+xml" },

@@ -6,7 +6,7 @@ export function StructuredData() {
     "@type": "WebApplication",
     name: "QuanTriga.com",
     description:
-      "Consulta en temps real l'arribada dels propers busos a Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat, Badalona, Barberà del Vallès, Castellbisbal i altres municipis del Vallès i àrea metropolitana de Barcelona. Informació actualitzada de Moventis amb mapa interactiu de parades.",
+      "Consulta horaris i arribades en temps real dels autobusos Moventis a diverses zones de Catalunya i Navarra, com ara Alt Penedès, Baix Penedès, Barcelona, Carrilets, Garraf, Girona / Costa Brava, Lleida, Llobregat, Maresme, Pamplona i les comarques del Vallès. El mapa interactiu mostra les parades i les línies.",
     url: baseUrl,
     applicationCategory: "TransportationApplication",
     operatingSystem: "Web",
@@ -31,7 +31,7 @@ export function StructuredData() {
       "Consulta per ubicació",
     ],
     keywords:
-      "bus, autobús, temps real, tiempo real, mapa busos, parada bus, Moventis, N80, C30, E3, N65, N62, X30, C18, 806, Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat, Badalona, Barberà del Vallès, Castellbisbal, Vallès Occidental, Vallès Oriental, àrea metropolitana Barcelona",
+      "bus, autobús, temps real, tiempo real, mapa busos, parada bus, Moventis, N80, C30, E3, N65, N62, X30, C18, 806, Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat, Badalona, Barberà del Vallès, Castellbisbal, Alt Penedès, Baix Penedès, Carrilets, Garraf, Girona, Costa Brava, Lleida, Llobregat, Maresme, Pamplona, Vallès Occidental, Vallès Oriental",
     inLanguage: "ca",
     audience: {
       "@type": "Audience",
@@ -46,7 +46,7 @@ export function StructuredData() {
     url: baseUrl,
     logo: `${baseUrl}/busIcon.svg`,
     description:
-      "Aplicació web per consultar en temps real l'arribada dels propers busos a l'àrea metropolitana de Barcelona.",
+      "Aplicació web per consultar horaris i arribades en temps real dels autobusos Moventis a diverses zones de Catalunya i Navarra.",
     sameAs: ["https://github.com/joan-domingo/bus-map-rsc"],
     contactPoint: {
       "@type": "ContactPoint",
@@ -61,7 +61,7 @@ export function StructuredData() {
     name: "QuanTriga.com",
     url: baseUrl,
     description:
-      "Consulta en temps real l'arribada dels propers busos a Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat i altres municipis del Vallès.",
+      "Consulta els horaris i les arribades en temps real dels autobusos Moventis a diverses zones de Catalunya i Navarra, inclosos el Penedès, Barcelona, Garraf, Girona / Costa Brava, Lleida, Llobregat, Maresme, Pamplona i el Vallès.",
     inLanguage: "ca",
     potentialAction: {
       "@type": "SearchAction",
