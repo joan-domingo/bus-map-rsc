@@ -1,37 +1,20 @@
-# QuanTriga.com - LLMs Discovery File
+# QuanTriga.com
 
-# About
-QuanTriga.com is a real-time bus arrival application that provides live bus schedule information for Moventis bus lines in the Barcelona metropolitan area and Vallès regions, including Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat del Vallès, Badalona, Barberà del Vallès, Castellbisbal, and other municipalities.
+> Aplicació web en català per consultar al mapa les parades, els horaris programats i les properes arribades en temps real dels autobusos Moventis a diverses zones de Catalunya i Navarra.
 
-# Main Information
-- Website: https://quantriga.com
-- Language: Catalan (ca), Spanish (es)
-- Service Type: Real-time public transportation information
-- Coverage: Barcelona metropolitan area, Vallès Occidental, Vallès Oriental, including Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat del Vallès, Badalona, Barberà del Vallès, Castellbisbal, Bellaterra, and surrounding municipalities
-- Provider: Moventis
+Base URL: https://quantriga.com/
 
-# Features
-- Real-time bus arrival times
-- Interactive map with bus stops
-- Location-based search
-- Bus stop timetable information
-- Mobile-responsive design
+La interfície i el contingut de l'aplicació són en català. Les metadades poden incloure termes de cerca en castellà, però no hi ha una versió de l'aplicació en castellà.
 
-# Data Source
-Bus schedules and real-time information are provided by Moventis (https://www.moventis.es/ca/temps-real)
+## Pàgines principals
 
-# Technical Details
-- Built with Next.js 16
-- Uses Google Maps for interactive mapping
-- Client-side real-time data fetching
+- [Mapa de parades](https://quantriga.com/): mapa interactiu i cerca de parades.
+- [Línies Moventis](https://quantriga.com/linies): índex de les pàgines canòniques de les línies.
+- [Mapa del lloc](https://quantriga.com/sitemap.xml): pàgines indexables, incloses les URLs canòniques de les línies.
 
-# Usage
-Users can visit the website to:
-1. View an interactive map of bus stops
-2. Click on a bus stop to see upcoming bus arrivals
-3. See which bus lines serve each stop
-4. Get real-time arrival information
+## Servei
 
-# Contact
-Author: Joan Domingo
-
+- Operador i proveïdor de les dades: Moventis.
+- Selecciona una parada per consultar-ne els horaris programats i les properes arribades en temps real.
+- El mapa interactiu utilitza Mapbox GL JS.
+- Zones de servei: Alt Penedès, Baix Penedès, Barcelona, Carrilets, Garraf, Girona / Costa Brava, Lleida, Llobregat, Maresme, Pamplona, Vallès Occidental i Vallès Oriental, entre d'altres.
