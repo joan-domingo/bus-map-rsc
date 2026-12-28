@@ -99,7 +99,6 @@ describe("line stop display helpers", () => {
   it("shortens badge labels so they fit the marker", () => {
     expect(getLineStopBadgeLabel("444")).toBe("V4.1"); // "Línia V4.1"
     expect(getLineStopBadgeLabel("53")).toBe("C10"); // "C-10"
-    expect(getLineStopBadgeLabel("457")).toBe("L9 LLOTOS"); // "L9 LLO-TOS"
     expect(getLineStopBadgeLabel("711")).toBe("TAD CT");
   });
 

@@ -93,9 +93,9 @@ describe("StopDeparturesSheet", () => {
 
     expect(arrivals).toHaveClass("min-h-0", "overflow-y-auto");
     expect(arrivals).not.toContainElement(showAllButton);
-    expect(arrivals.parentElement).toHaveStyle({
-      paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
-    });
+    expect(arrivals.parentElement?.style.paddingBottom).toBe(
+      "calc(1rem + env(safe-area-inset-bottom, 0px))",
+    );
   });
 
   it("expands to show the full timetable", async () => {
