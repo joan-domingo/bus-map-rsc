@@ -709,7 +709,7 @@
         "ID_TRAYECTO": 53,
         "SECUENCIA": 250,
         "ID_PARADA": 7395,
-        "NKM_ORIGEN": 46,
+        "NKM_ORIGEN": 48,
         "SUBE_BAJA": 3
       }
     ],
@@ -1426,7 +1426,7 @@
         "ID_TRAYECTO": 3,
         "SECUENCIA": 250,
         "ID_PARADA": 7381,
-        "NKM_ORIGEN": 47,
+        "NKM_ORIGEN": 48,
         "SUBE_BAJA": 3
       }
     ],
