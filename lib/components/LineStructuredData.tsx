@@ -17,7 +17,7 @@ export function LineStructuredData({
     name: `Bus ${line} Moventis en temps real`,
     description: `Consulta la línia ${line} de Moventis en temps real amb mapa de parades i properes arribades.`,
     url,
-    inLanguage: ["ca", "es"],
+    inLanguage: "ca",
     keywords: `bus ${line}, Moventis ${line}, ${line} temps real, ${line} tiempo real, parades ${line}, horaris ${line}`,
     isPartOf: {
       "@type": "WebSite",

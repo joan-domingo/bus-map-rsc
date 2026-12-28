@@ -15,7 +15,10 @@ import type { BusStop } from "../../lib/types";
 import { NotFoundError, RedirectError } from "../../test/nextNavigationMock";
 import { createStopsFixture } from "../../test/stopsFixture";
 import LegacyLinePage from "../linea/[line]/page";
-import LinePage, { dynamic, generateMetadata } from "../linia/[line]/page";
+import LinePage, {
+  generateMetadata,
+  generateStaticParams,
+} from "../linia/[line]/page";
 
 /** "68" is the internal id behind the n80 Search Console alias. */
 const N80_LINE_ID = "68";
@@ -70,9 +73,14 @@ afterAll(() => {
   fixture.cleanup();
 });
 
-describe("/linia/[line] route config", () => {
-  it("renders per request so timetables are never cached", () => {
-    expect(dynamic).toBe("force-dynamic");
+describe("generateStaticParams", () => {
+  it("pre-renders canonical line slugs, including current priority pages", () => {
+    const params = generateStaticParams();
+    const lines = params.map(({ line }) => line);
+
+    expect(lines).toContain("c10");
+    expect(lines).toContain("e11.1");
+    expect(lines).not.toContain("C-10");
   });
 });
 
@@ -80,7 +88,7 @@ describe("generateMetadata", () => {
   it("builds canonical, OpenGraph and Twitter metadata for a known line", async () => {
     const metadata = await generateMetadata(params("n80"));
 
-    expect(metadata.title).toBe("Bus N80 temps real i tiempo real · Moventis");
+    expect(metadata.title).toBe("Bus N80: temps real (tiempo real) · Moventis");
     expect(metadata.alternates?.canonical).toBe("/linia/n80");
     expect(metadata.openGraph).toMatchObject({
       url: "/linia/n80",
@@ -103,7 +111,7 @@ describe("generateMetadata", () => {
   it("canonicalises an alternate spelling to the canonical slug", async () => {
     const metadata = await generateMetadata(params("C-30"));
 
-    expect(metadata.title).toBe("Bus C30 temps real i tiempo real · Moventis");
+    expect(metadata.title).toBe("Bus C30: temps real (tiempo real) · Moventis");
     expect(metadata.alternates?.canonical).toBe("/linia/c30");
   });
 
@@ -187,6 +195,7 @@ describe("LinePage", () => {
     );
     expect(jsonLd.name).toBe("Bus N80 Moventis en temps real");
     expect(jsonLd.url).toBe("https://quantriga.com/linia/n80");
+    expect(jsonLd.inLanguage).toBe("ca");
   });
 
   describe("legacy /linea/[line] route", () => {
@@ -220,7 +229,7 @@ describe("LinePage", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Bus N80 temps real",
+        name: "QuanTriga.com | Bus N80",
       }),
     ).toBeInTheDocument();
   });

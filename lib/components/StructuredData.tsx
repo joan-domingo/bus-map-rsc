@@ -32,7 +32,7 @@ export function StructuredData() {
     ],
     keywords:
       "bus, autobús, temps real, tiempo real, mapa busos, parada bus, Moventis, N80, C30, E3, N65, N62, X30, C18, 806, Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat, Badalona, Barberà del Vallès, Castellbisbal, Vallès Occidental, Vallès Oriental, àrea metropolitana Barcelona",
-    inLanguage: ["ca", "es"],
+    inLanguage: "ca",
     audience: {
       "@type": "Audience",
       audienceType: "Usuaris de transport públic",
@@ -62,7 +62,7 @@ export function StructuredData() {
     url: baseUrl,
     description:
       "Consulta en temps real l'arribada dels propers busos a Cerdanyola del Vallès, Barcelona, Sabadell, Terrassa, Sant Cugat i altres municipis del Vallès.",
-    inLanguage: ["ca", "es"],
+    inLanguage: "ca",
     potentialAction: {
       "@type": "SearchAction",
       target: `${baseUrl}/linies`,

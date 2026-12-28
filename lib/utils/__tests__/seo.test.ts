@@ -23,24 +23,21 @@ import {
 } from "../seo";
 
 describe("buildLinePageSeo", () => {
-  it("leads with bus line code and bilingual real-time keywords", () => {
+  it("keeps Catalan primary while including Spanish search terms", () => {
     const seo = buildLinePageSeo("n80");
-    expect(seo.title).toBe("Bus N80 temps real i tiempo real · Moventis");
-    expect(seo.description).toContain("Bus N80");
-    expect(seo.description).toContain("temps real");
-    expect(seo.description).toContain("tiempo real");
+    expect(seo.title).toBe("Bus N80: temps real (tiempo real) · Moventis");
+    expect(seo.description).toContain("Línia N80");
+    expect(seo.description).toContain("parades");
+    expect(seo.description).toContain("paradas y horarios en tiempo real");
+    expect(seo.description).toContain("properes arribades");
   });
 
-  it("covers the Catalan and Spanish wording of the long-tail queries", () => {
+  it("describes stops, schedules and how to see arrivals in Catalan", () => {
     const description = buildLinePageSeo("c30").description.toLowerCase();
 
-    // Catalan half: "parades c30", "horaris c30"
     expect(description).toContain("parades");
     expect(description).toContain("horaris");
-    // Spanish half: "paradas c30", "horarios c30", "linea c30"
-    expect(description).toContain("paradas");
-    expect(description).toContain("horarios");
-    expect(description).toContain("línea c30");
+    expect(description).toContain("triant una parada");
   });
 
   it("includes route-specific municipalities in the snippet", () => {

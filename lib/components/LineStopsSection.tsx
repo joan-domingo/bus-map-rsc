@@ -193,10 +193,6 @@ export function LineStopsSection({
           parada del mapa per veure les properes arribades i els horaris en
           temps real.
         </p>
-        <p className="mb-4 text-sm text-gray-700">
-          Paradas y recorrido de la línea {line} de Moventis: consulta los
-          horarios y las próximas llegadas en tiempo real.
-        </p>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2 md:grid-cols-3">
           {stops.map((stop) => (
             <li key={stop.id}>{stop.name}</li>

@@ -37,7 +37,10 @@ describe("StructuredData", () => {
       price: "0",
       priceCurrency: "EUR",
     });
-    expect(webApplication.inLanguage).toEqual(["ca", "es"]);
+    expect(webApplication.inLanguage).toBe("ca");
+
+    const website = readJsonLd(container)[2];
+    expect(website.inLanguage).toBe("ca");
   });
 
   it("points the site search action at the lines index", () => {

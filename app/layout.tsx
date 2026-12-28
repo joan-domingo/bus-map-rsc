@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://quantriga.com"),
   title: {
-    default: "Moventis temps real | QuanTriga.com",
+    default: "Moventis: temps real (tiempo real) | QuanTriga.com",
     template: "%s | QuanTriga.com",
   },
   description:
-    "Moventis en temps real i tiempo real: mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
+    "Moventis en temps real (tiempo real): mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
   keywords: [
     "bus",
     "autobús",
@@ -95,9 +95,9 @@ export const metadata: Metadata = {
     locale: "ca_ES",
     url: "https://quantriga.com",
     siteName: "QuanTriga.com",
-    title: "Moventis temps real | QuanTriga.com",
+    title: "Moventis: temps real (tiempo real) | QuanTriga.com",
     description:
-      "Moventis en temps real: mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
+      "Moventis en temps real (tiempo real): mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
     images: [
       {
         url: "/og-image",
@@ -109,9 +109,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moventis temps real | QuanTriga.com",
+    title: "Moventis: temps real (tiempo real) | QuanTriga.com",
     description:
-      "Moventis en temps real: mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
+      "Moventis en temps real (tiempo real): mapa interactiu amb parades, horaris i línies E3, C10, C30, N80, B2, C19 i E11.1.",
     images: ["/og-image"],
   },
   alternates: {

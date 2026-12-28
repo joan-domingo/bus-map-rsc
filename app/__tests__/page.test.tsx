@@ -48,7 +48,7 @@ afterAll(() => {
 describe("home page metadata", () => {
   it("uses the shared home page SEO copy", () => {
     expect(metadata.title).toEqual({
-      absolute: "Moventis temps real i tiempo real | QuanTriga",
+      absolute: "Moventis: temps real (tiempo real) | QuanTriga",
     });
     expect(metadata.description).toContain("Moventis en temps real");
   });
@@ -62,13 +62,13 @@ describe("home page metadata", () => {
     const template = (rootMetadata.title as { template: string }).template;
 
     expect(resolveTitle(metadata.title, template).absolute).toBe(
-      "Moventis temps real i tiempo real | QuanTriga",
+      "Moventis: temps real (tiempo real) | QuanTriga",
     );
     // What a bare string would have produced
     expect(
-      resolveTitle("Moventis temps real i tiempo real | QuanTriga", template)
+      resolveTitle("Moventis: temps real (tiempo real) | QuanTriga", template)
         .absolute,
-    ).toBe("Moventis temps real i tiempo real | QuanTriga | QuanTriga.com");
+    ).toBe("Moventis: temps real (tiempo real) | QuanTriga | QuanTriga.com");
   });
 });
 

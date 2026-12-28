@@ -29,7 +29,7 @@ export function Header({
           />
           <h1 className="text-xs leading-tight font-semibold text-white sm:text-sm">
             {highlightedLineName
-              ? `QuanTriga.com | Bus ${highlightedLineName.toUpperCase()} temps real`
+              ? `QuanTriga.com | Bus ${highlightedLineName.toUpperCase()}`
               : "QuanTriga.com"}
           </h1>
         </a>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { buildLinePagePath, getAllSeoLineEntries } from "../../lib/utils/seo";
 
 export const metadata: Metadata = {
-  title: "Totes les línies Moventis en temps real",
+  title: "Totes les línies Moventis en temps real (tiempo real)",
   description:
-    "Totes les línies Moventis en temps real (tiempo real). Accedeix a N80, C30, E3, N65, N62, X30, C18, 806 i més per veure parades i arribades.",
+    "Línies Moventis en temps real (tiempo real): parades, horaris i arribades. Accedeix a N80, C30, E3, N65, N62, X30, C18, 806 i més.",
   alternates: {
     canonical: "/linies",
   },

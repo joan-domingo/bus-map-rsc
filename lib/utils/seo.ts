@@ -1,34 +1,34 @@
 import busLineData from "./busLineData.json";
 
 /**
- * Lines with the most Search Console clicks/impressions, best first. Only the
- * first six are rendered (see getVisiblePriorityLineSlugs), so the order is
- * what decides which pages the home page and header link to on every view.
+ * Lines with the most Search Console clicks, ties by impressions. The report's
+ * `/linea` and `/linia` rows are combined because the former redirects to the
+ * latter. Only the first six are rendered (see getVisiblePriorityLineSlugs).
  *
- * Last refreshed from Search Console on 2026-11-21, from 2026-08-20 to
- * 2026-11-19. Figures below are clicks / impressions for that window.
+ * Last refreshed from Search Console on 2026-12-28, from 2026-09-27 to
+ * 2026-12-26. Figures below are clicks / impressions for that window.
  */
 const SEARCH_PRIORITY_LINES = [
-  "c10", // 1245 / 32924
-  "e3", // 713 / 19206
-  "c30", // 315 / 13929
-  "e11.1", // 286 / 10090
-  "e2.1", // 256 / 6857
-  "a4", // 158 / 8680
-  "b2", // 148 / 8063
-  "e2.2", // 126 / 4351
-  "b8", // 98 / 2956
-  "805", // 85 / 6352
-  "e11.2", // 80 / 8254
-  "808", // 70 / 4943
-  "n80", // 67 / 5557
-  "c5", // 63 / 2770
-  "648", // 61 / 3626
-  "b1", // 61 / 3319
-  "c13", // 59 / 869
-  "b7", // 51 / 4530
-  "e1", // 47 / 2858
-  "n62", // 40 / 2437
+  "c10", // 1533 / 34521
+  "e3", // 914 / 21278
+  "c30", // 491 / 15844
+  "e11.1", // 487 / 14792
+  "e2.1", // 369 / 7545
+  "a4", // 236 / 11065
+  "b2", // 192 / 10939
+  "e2.2", // 163 / 5364
+  "b8", // 144 / 4325
+  "e11.2", // 105 / 9633
+  "c5", // 92 / 4376
+  "c13", // 91 / 1114
+  "805", // 83 / 6453
+  "b1", // 79 / 4082
+  "n80", // 78 / 5918
+  "808", // 78 / 5114
+  "a1", // 76 / 3967
+  "b7", // 75 / 4677
+  "e1", // 68 / 3773
+  "648", // 68 / 3748
 ] as const;
 
 const SEARCH_LINE_ALIASES: Record<
@@ -61,25 +61,23 @@ export interface HomePageSeo {
   description: string;
 }
 
-/**
- * SERP copy aligned with queries like "n80", "c19 bus", "moventis temps real".
- *
- * The description closes in Spanish because most of the long tail is: Search
- * Console shows "horarios", "paradas" and "linea X" across hundreds of Spanish
- * queries, against a Catalan phrasing that only matched "horaris"/"parades".
- */
 export function buildLinePageSeo(
   lineName: string,
   municipalities: string[] = [],
 ): LinePageSeo {
   const line = lineName.toUpperCase();
-  const baseDescription = `Bus ${line} de Moventis en temps real: properes arribades, parades i horaris. Paradas y horarios de la línea ${line} en tiempo real.`;
-  let description = baseDescription;
+  const buildDescription = (municipalities: string[]) => {
+    const location = municipalities.length
+      ? ` en ${municipalities.join(", ")}`
+      : "";
+    return `Línia ${line}: parades i horaris en temps real (paradas y horarios en tiempo real)${location}. Consulta les properes arribades triant una parada.`;
+  };
+  let description = buildDescription([]);
   const servedMunicipalities: string[] = [];
 
   for (const municipality of municipalities) {
     const candidateMunicipalities = [...servedMunicipalities, municipality];
-    const candidateDescription = `Bus ${line} de Moventis en temps real a ${candidateMunicipalities.join(", ")}. Properes arribades, parades i horaris. Paradas y horarios de la línea ${line} en tiempo real.`;
+    const candidateDescription = buildDescription(candidateMunicipalities);
     if (candidateDescription.length > 160) {
       break;
     }
@@ -89,7 +87,7 @@ export function buildLinePageSeo(
   }
 
   return {
-    title: `Bus ${line} temps real i tiempo real · Moventis`,
+    title: `Bus ${line}: temps real (tiempo real) · Moventis`,
     description,
   };
 }
@@ -100,8 +98,8 @@ export function buildHomePageSeo(): HomePageSeo {
     .join(", ");
 
   return {
-    title: "Moventis temps real i tiempo real | QuanTriga",
-    description: `Quan arriba el teu bus? Moventis en temps real i tiempo real: mapa de parades, properes arribades i horaris de les línies ${featuredLines}.`,
+    title: "Moventis: temps real (tiempo real) | QuanTriga",
+    description: `Mapa de Moventis en temps real (tiempo real): parades, horaris i properes arribades de les línies ${featuredLines}.`,
   };
 }
 

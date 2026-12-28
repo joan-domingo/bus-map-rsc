@@ -26,7 +26,7 @@ describe("Header", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "QuanTriga.com | Bus N80 temps real",
+        name: "QuanTriga.com | Bus N80",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("Dades de")).toBeInTheDocument();

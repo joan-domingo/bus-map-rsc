@@ -86,7 +86,7 @@ describe("LineStopsSection", () => {
       ).toEqual(["Primera", "Segona", "Tercera"]);
     });
 
-    it("describes the line in Catalan and Spanish", () => {
+    it("keeps the line description in Catalan", () => {
       const { container } = render(
         <LineStopsSection lineName="C30" stops={stops} />,
       );
@@ -94,8 +94,8 @@ describe("LineStopsSection", () => {
 
       expect(text).toContain("Parades de la línia C30");
       expect(text).toContain("horaris en temps real");
-      expect(text).toContain("Paradas y recorrido de la línea C30");
-      expect(text).toContain("horarios");
+      expect(text).not.toContain("Paradas y recorrido");
+      expect(text).not.toContain("horarios");
     });
 
     it("states how many stops the line has", () => {

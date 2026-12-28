@@ -157,7 +157,7 @@ export function OgImageContent({ lineName }: OgImageContentProps) {
         >
           {isLineVariant
             ? `Properes arribades, parades al mapa i horaris de la línia ${line} actualitzats.`
-            : "Consulta Moventis en temps real i tiempo real: properes arribades a qualsevol parada."}
+            : "Consulta Moventis en temps real: properes arribades a qualsevol parada."}
         </div>
       </div>
 

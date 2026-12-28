@@ -5,7 +5,9 @@ import LinesIndexPage, { metadata } from "../linies/page";
 
 describe("/linies metadata", () => {
   it("targets the real-time lines query and self-canonicalises", () => {
-    expect(metadata.title).toBe("Totes les línies Moventis en temps real");
+    expect(metadata.title).toBe(
+      "Totes les línies Moventis en temps real (tiempo real)",
+    );
     expect(metadata.description).toContain("tiempo real");
     expect(metadata.alternates?.canonical).toBe("/linies");
   });

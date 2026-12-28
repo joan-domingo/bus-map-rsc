@@ -14,16 +14,19 @@ import {
   buildLineOgImagePath,
   buildLinePagePath,
   buildLinePageSeo,
+  getAllLineSlugs,
   resolveLineSlug,
 } from "../../../lib/utils/seo";
-
-export const dynamic = "force-dynamic";
 
 /**
  * The stop sheet docks over the bottom of the screen, so the map stops where
  * the sheet's header begins.
  */
 const MAP_HEIGHT = `calc(100dvh - ${STOPS_SHEET_PEEK})`;
+
+export function generateStaticParams() {
+  return getAllLineSlugs().map((line) => ({ line }));
+}
 
 interface LinePageProps {
   params: Promise<{
