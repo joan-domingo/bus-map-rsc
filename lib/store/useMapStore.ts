@@ -95,7 +95,7 @@ export const useMapStore = create<MapState>()(
         get().setSelectedStopTimetableIsLoaded(false);
         try {
           const response = await fetch(
-            `https://glo6ir56yyjdlmdtig4ztnqu7q0dcwlz.lambda-url.eu-central-1.on.aws/api/json/GetTiemposParada/es/${stopId}/${lineId}/${zoneId}`,
+            `https://d2wurydnhwb7qw.cloudfront.net/api/json/GetTiemposParada/es/${stopId}/${lineId}/${zoneId}`,
           );
           if (!response.ok) {
             throw new Error(
